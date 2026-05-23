@@ -1,0 +1,3006 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manejo da Asma · GINA 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4efe6;
+  --bg-card: #fbf8f2;
+  --bg-card-alt: #f0e9dc;
+  --line: #d9d0bc;
+  --line-strong: #b8ac90;
+  --ink: #1a1d23;
+  --ink-soft: #5c5f66;
+  --ink-faint: #8a8d93;
+  --accent: #1e3a5f;
+  --accent-soft: #2c5282;
+  --level-1: #4a6b3a;
+  --level-2: #b87333;
+  --level-3: #b84a1f;
+  --level-4: #8a2525;
+  --level-5: #3e1622;
+  --level-1-bg: #e8ecd9;
+  --level-2-bg: #f5e6cc;
+  --level-3-bg: #f5dfd1;
+  --level-4-bg: #e8cccc;
+  --level-5-bg: #d8c8cd;
+  --shadow-sm: 0 1px 2px rgba(26, 29, 35, 0.06);
+  --shadow-md: 0 4px 12px rgba(26, 29, 35, 0.08);
+  --shadow-lg: 0 12px 32px rgba(26, 29, 35, 0.12);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Geist Mono', 'SF Mono', Monaco, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 15px;
+  font-feature-settings: "ss01", "cv11";
+  background-image:
+    radial-gradient(ellipse at top left, rgba(30, 58, 95, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(184, 115, 51, 0.04) 0%, transparent 50%);
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-card);
+  padding: 28px 0 22px;
+  position: relative;
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+}
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.header-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-variation-settings: "opsz" 72, "SOFT" 30;
+  color: var(--ink);
+}
+.header-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+  font-variation-settings: "opsz" 72, "SOFT" 100;
+}
+.header-sub {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+.header-sub strong { font-weight: 500; color: var(--ink); }
+
+.header-actions { display: flex; gap: 8px; }
+
+/* AGE TABS */
+.age-tabs {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--line);
+}
+.age-tabs-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+.age-tab {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 14px 20px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  font-feature-settings: "ss01", "cv11";
+}
+.age-tab:hover {
+  color: var(--ink);
+  background: var(--bg-card-alt);
+}
+.age-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  background: var(--bg-card-alt);
+}
+.age-tab .tab-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+  display: block;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+}
+.age-tab.active .tab-num { color: var(--accent-soft); }
+
+/* WRAPPER */
+.wrapper {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 32px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 32px;
+  align-items: start;
+}
+.main-col { min-width: 0; }
+.side-col { position: sticky; top: 16px; }
+
+/* SECTIONS */
+.section {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  margin-bottom: 18px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+.section:hover { border-color: var(--line-strong); }
+.section-header {
+  padding: 16px 22px 14px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(to bottom, var(--bg-card) 0%, var(--bg-card-alt) 100%);
+}
+.section-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  letter-spacing: 0.14em;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  font-variation-settings: "opsz" 48;
+}
+.section-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+  font-variation-settings: "opsz" 48, "SOFT" 100;
+}
+.section-subtitle {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.section-body { padding: 18px 22px 20px; }
+
+/* CHECK ITEMS */
+.check-group { display: flex; flex-direction: column; gap: 1px; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 10px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.12s ease;
+  line-height: 1.45;
+}
+.check-item:hover { background: var(--bg-card-alt); }
+.check-item input[type="checkbox"],
+.check-item input[type="radio"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  border: 1.5px solid var(--line-strong);
+  background: #fff;
+  margin-top: 2px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s ease;
+}
+.check-item input[type="radio"] { border-radius: 50%; }
+.check-item input[type="checkbox"]:checked,
+.check-item input[type="radio"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.check-item input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.check-item input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+}
+.check-item input:checked ~ .check-label { font-weight: 500; }
+.check-label { font-size: 14px; color: var(--ink); flex: 1; }
+.check-label small {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 400;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* RADIO GROUPS - SEGMENTED */
+.segment-group {
+  display: flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  overflow: hidden;
+  width: fit-content;
+}
+.segment-group label {
+  display: block;
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  background: var(--bg-card);
+  color: var(--ink-soft);
+  border-right: 1px solid var(--line);
+  transition: all 0.15s ease;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.segment-group label:last-child { border-right: none; }
+.segment-group label:hover { background: var(--bg-card-alt); }
+.segment-group input[type="radio"] { display: none; }
+.segment-group input[type="radio"]:checked + label,
+.segment-group label.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* SUBSECTION */
+.subsection {
+  padding: 14px 0;
+  border-top: 1px dashed var(--line);
+}
+.subsection:first-child { border-top: none; padding-top: 0; }
+.subsection-title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+}
+
+/* STEP LADDER */
+.ladder-wrap { padding: 4px 0; }
+.ladder-tracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ladder-tracks.single { grid-template-columns: 1fr; }
+.track-header {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 6px 10px 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.track-header.preferred {
+  color: var(--accent);
+}
+.track-header.preferred::before {
+  content: '★ ';
+  font-size: 11px;
+}
+.ladder {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+}
+.step-card {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  position: relative;
+  transition: all 0.2s ease;
+  min-height: 78px;
+}
+.step-card.dim { opacity: 0.55; }
+.step-card.current {
+  background: var(--bg-card);
+  border-color: var(--ink-soft);
+  border-width: 2px;
+  padding: 9px 11px;
+}
+.step-card.recommended {
+  background: var(--bg-card);
+  border-color: var(--accent);
+  border-width: 2px;
+  padding: 9px 11px;
+  box-shadow: var(--shadow-md);
+}
+.step-card.recommended.same-as-current {
+  border-color: var(--level-1);
+}
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+}
+.step-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 24;
+  margin: 2px 0 4px;
+  line-height: 1.2;
+}
+.step-med {
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+.step-med strong { color: var(--ink); font-weight: 500; }
+.step-flag {
+  position: absolute;
+  top: -10px;
+  right: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  background: #fff;
+  border: 1px solid var(--ink-soft);
+  color: var(--ink);
+}
+.step-card.recommended .step-flag {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.step-card.recommended.same-as-current .step-flag {
+  background: var(--level-1);
+  border-color: var(--level-1);
+}
+
+/* LME badge na escada */
+.step-lme {
+  position: absolute;
+  bottom: 6px;
+  right: 8px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  background: var(--level-2-bg);
+  color: var(--level-2);
+  border: 1px solid var(--level-2);
+}
+.step-lme.partial { background: var(--bg-card-alt); color: var(--ink-soft); border-color: var(--line-strong); }
+.step-lme.refer { background: var(--level-3-bg); color: var(--level-3); border-color: var(--level-3); }
+
+/* Regimen selector */
+.regimen-select {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--ink);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%235c5f66' d='M6 8L0 0h12z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+  line-height: 1.4;
+  font-feature-settings: "ss01", "cv11";
+}
+.regimen-select:hover { border-color: var(--ink-soft); }
+.regimen-select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.1); }
+.regimen-select option { padding: 6px; }
+
+.regimen-alert {
+  display: none;
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: var(--level-3-bg);
+  border-left: 3px solid var(--level-3);
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.regimen-alert.visible { display: block; }
+.regimen-alert strong { color: var(--level-3); font-weight: 500; }
+
+.regimen-inferred {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--bg-card-alt);
+  border-left: 3px solid var(--accent);
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  display: none;
+}
+.regimen-inferred.visible { display: block; }
+.regimen-inferred strong { color: var(--ink); font-weight: 500; }
+.regimen-inferred a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--accent);
+  cursor: pointer;
+  margin-left: 8px;
+  font-size: 11px;
+}
+.regimen-inferred a:hover { color: var(--accent-soft); }
+.act-grid { display: flex; flex-direction: column; gap: 10px; }
+.act-section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 6px 0 2px;
+  border-top: 1px dashed var(--line);
+  margin-top: 4px;
+}
+.act-section-label:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+.act-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.act-row:last-of-type { border-bottom: none; }
+.act-q { font-size: 13px; color: var(--ink); line-height: 1.4; font-weight: 500; }
+.act-scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.act-scale.wider { grid-template-columns: repeat(6, 1fr); }
+.act-scale.fewer { grid-template-columns: repeat(4, 1fr); }
+.act-scale label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 4px 4px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  cursor: pointer;
+  transition: all 0.12s ease;
+  text-align: center;
+}
+.act-scale label:hover { border-color: var(--ink-soft); background: var(--bg-card-alt); }
+.act-scale input[type="radio"] { display: none; }
+.act-scale label span {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.act-scale label em {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-style: normal;
+  color: var(--ink-faint);
+  letter-spacing: 0.02em;
+  margin-top: 2px;
+  line-height: 1.1;
+}
+.act-scale label:has(input:checked) {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.act-scale label:has(input:checked) span,
+.act-scale label:has(input:checked) em { color: #fff; }
+
+.act-result {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: var(--bg-card-alt);
+  border-left: 3px solid var(--ink-faint);
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+.act-result.well { border-left-color: var(--level-1); background: var(--level-1-bg); }
+.act-result.partial { border-left-color: var(--level-2); background: var(--level-2-bg); }
+.act-result.poor { border-left-color: var(--level-3); background: var(--level-3-bg); }
+.act-score-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.act-score-value {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 36;
+  color: var(--ink);
+}
+.act-interp { font-size: 13px; color: var(--ink); font-weight: 500; }
+
+/* Copy to prontuário button */
+.copy-btn {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 14px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s ease;
+  width: 100%;
+  text-align: left;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.copy-btn::after {
+  content: '⎘';
+  font-family: var(--font-mono);
+  font-size: 16px;
+  opacity: 0.8;
+}
+.copy-btn:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
+.copy-btn.copied {
+  background: var(--level-1);
+  border-color: var(--level-1);
+}
+.copy-btn.copied::after { content: '✓'; }
+.copy-btn:disabled {
+  background: var(--ink-faint);
+  border-color: var(--ink-faint);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.copy-btn-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.copy-btn-half {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.lme-callout {
+  background: var(--level-3-bg);
+  border-left: 3px solid var(--level-3);
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* Plano de ação por escrito */
+.zone {
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+.zone-green { border-left: 4px solid var(--level-1); }
+.zone-yellow { border-left: 4px solid var(--level-2); }
+.zone-red { border-left: 4px solid var(--level-3); }
+
+.zone-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px 10px;
+  background: var(--bg-card-alt);
+  border-bottom: 1px solid var(--line);
+}
+.zone-green .zone-head { background: linear-gradient(to right, var(--level-1-bg) 0%, var(--bg-card-alt) 60%); }
+.zone-yellow .zone-head { background: linear-gradient(to right, var(--level-2-bg) 0%, var(--bg-card-alt) 60%); }
+.zone-red .zone-head { background: linear-gradient(to right, var(--level-3-bg) 0%, var(--bg-card-alt) 60%); }
+
+.zone-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin-top: 3px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px var(--bg-card);
+}
+.zone-green .zone-dot { background: var(--level-1); }
+.zone-yellow .zone-dot { background: var(--level-2); }
+.zone-red .zone-dot { background: var(--level-3); }
+
+.zone-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 36;
+  line-height: 1.2;
+}
+.zone-green .zone-title { color: var(--level-1); }
+.zone-yellow .zone-title { color: var(--level-2); }
+.zone-red .zone-title { color: var(--level-3); }
+
+.zone-sub {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+  line-height: 1.45;
+}
+.zone-body {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.zone-body ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.zone-body li {
+  padding: 5px 0 5px 20px;
+  position: relative;
+}
+.zone-body li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  font-size: 10px;
+  top: 8px;
+}
+.zone-green .zone-body li::before { color: var(--level-1); }
+.zone-yellow .zone-body li::before { color: var(--level-2); }
+.zone-red .zone-body li::before { color: var(--level-3); }
+.zone-body strong { font-weight: 500; color: var(--ink); }
+.zone-body em { font-style: italic; color: var(--ink-soft); }
+
+.ap-actions {
+  margin-top: 14px;
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #action-plan-section, #action-plan-section * { visibility: visible; }
+  #action-plan-section { position: absolute; left: 0; top: 0; width: 100%; }
+  .ap-actions, .info-box { display: none !important; }
+  .section { box-shadow: none; border: none; }
+}
+.lme-callout strong { color: var(--level-3); font-weight: 500; }
+.partial-callout {
+  background: var(--level-2-bg);
+  border-left: 3px solid var(--level-2);
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.partial-callout strong { color: var(--level-2); font-weight: 500; }
+
+/* RESULT CARD (sidebar) */
+.result-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.result-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 14px 18px 0;
+}
+.result-action {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.05;
+  padding: 4px 18px 14px;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 72, "SOFT" 30;
+}
+.result-action em {
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "opsz" 72, "SOFT" 100;
+}
+.result-bar {
+  height: 4px;
+  background: var(--line);
+  transition: background 0.3s ease;
+}
+.result-card[data-action="step-up"] .result-action em { color: var(--level-3); }
+.result-card[data-action="step-up"] .result-bar { background: var(--level-3); }
+.result-card[data-action="step-down"] .result-action em { color: var(--level-1); }
+.result-card[data-action="step-down"] .result-bar { background: var(--level-1); }
+.result-card[data-action="maintain"] .result-action em { color: var(--accent); }
+.result-card[data-action="maintain"] .result-bar { background: var(--accent); }
+.result-card[data-action="initial"] .result-action em { color: var(--level-2); }
+.result-card[data-action="initial"] .result-bar { background: var(--level-2); }
+.result-card[data-action="urgent"] .result-action em { color: var(--level-4); }
+.result-card[data-action="urgent"] .result-bar { background: var(--level-4); }
+.result-card[data-action="incomplete"] .result-action em { color: var(--ink-faint); }
+.result-card[data-action="incomplete"] .result-bar { background: var(--ink-faint); }
+
+.result-section {
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+}
+.result-section:nth-of-type(odd) { background: var(--bg-card-alt); }
+.result-section-title {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+}
+.result-meta-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  font-size: 13px;
+  gap: 8px;
+}
+.result-meta-item strong { font-weight: 500; color: var(--ink); }
+.result-meta-item span { color: var(--ink-soft); text-align: right; }
+.result-reasons-list { list-style: none; font-size: 13px; color: var(--ink); }
+.result-reasons-list li {
+  padding: 4px 0 4px 14px;
+  position: relative;
+  line-height: 1.45;
+}
+.result-reasons-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--ink-faint);
+}
+.result-reasons-list li.primary { font-weight: 500; }
+.result-reasons-list li.primary::before { color: var(--accent); content: '▸'; }
+.result-meta-item .pill {
+  display: inline-block;
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--line);
+}
+
+/* PRE-CHECK CALLOUT */
+.precheck {
+  background: var(--level-2-bg);
+  border: 1px solid var(--level-2);
+  border-left-width: 3px;
+  padding: 14px 18px;
+  margin: 14px 22px 18px;
+  display: none;
+}
+.precheck.visible { display: block; }
+.precheck-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  font-variation-settings: "opsz" 24;
+}
+.precheck-sub {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.precheck .check-item { padding: 7px 0; }
+
+/* MYTH CARDS */
+.myths {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 4px 0;
+}
+.myth-card {
+  background: var(--bg-card-alt);
+  border-left: 3px solid var(--line-strong);
+  padding: 12px 14px;
+}
+.myth-card.fact { border-left-color: var(--level-1); }
+.myth-q {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  font-variation-settings: "opsz" 24;
+  color: var(--ink);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.myth-q::before {
+  content: '“';
+  font-style: italic;
+  color: var(--ink-faint);
+  margin-right: 2px;
+}
+.myth-q::after {
+  content: '”';
+  font-style: italic;
+  color: var(--ink-faint);
+  margin-left: 2px;
+}
+.myth-a {
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.myth-a strong { color: var(--ink); font-weight: 500; }
+.fact-card {
+  background: var(--level-1-bg);
+  border-left: 3px solid var(--level-1);
+  padding: 12px 14px;
+}
+.fact-q {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--level-1);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.fact-num {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  font-variation-settings: "opsz" 48, "SOFT" 30;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.fact-num em {
+  font-style: italic;
+  font-variation-settings: "opsz" 48, "SOFT" 100, "WONK" 1;
+  font-weight: 400;
+}
+.fact-a {
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* INFO BOX */
+.info-box {
+  border-left: 3px solid var(--ink-faint);
+  padding: 10px 14px;
+  background: var(--bg-card-alt);
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin: 10px 0;
+}
+.info-box strong { color: var(--ink); font-weight: 500; }
+
+/* AGE PANELS */
+.age-panel { display: none; }
+.age-panel.active { display: block; }
+
+/* FOOTER */
+.footnote {
+  max-width: 1240px;
+  margin: 20px auto 40px;
+  padding: 24px 32px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  border-top: 1px solid var(--line);
+}
+.footnote strong { color: var(--ink); font-weight: 500; }
+.footnote-sig {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s ease;
+}
+.btn:hover { background: var(--bg-card-alt); border-color: var(--ink-soft); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--ink-soft); }
+.btn-ghost:hover { color: var(--ink); background: var(--bg-card-alt); }
+
+/* RESPONSIVE */
+@media (max-width: 980px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px;
+  }
+  .side-col {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    margin: 0 -18px;
+    padding: 0 18px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .ladder-tracks { grid-template-columns: 1fr; gap: 8px; }
+  .header-inner, .age-tabs-inner { padding: 0 18px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .age-tabs, .btn { display: none; }
+  .side-col { position: static; }
+  .age-panel { display: block !important; page-break-after: always; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div>
+      <h1 class="header-title">Manejo da <em>asma</em> · GINA 2026</h1>
+      <p class="header-sub"><strong>Estratificação de controle, decisão de step e comunicação</strong> · Atenção Primária</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost" onclick="resetAll()">↻ Limpar</button>
+    </div>
+  </div>
+</header>
+
+<nav class="age-tabs">
+  <div class="age-tabs-inner">
+    <button class="age-tab active" data-age="adult" onclick="switchAge('adult')">
+      <span class="tab-num">01 · Faixa A</span>
+      Adultos e adolescentes (≥12 anos)
+    </button>
+    <button class="age-tab" data-age="child611" onclick="switchAge('child611')">
+      <span class="tab-num">02 · Faixa B</span>
+      Crianças 6 a 11 anos
+    </button>
+    <button class="age-tab" data-age="child5" onclick="switchAge('child5')">
+      <span class="tab-num">03 · Faixa C</span>
+      Crianças ≤ 5 anos
+    </button>
+  </div>
+</nav>
+
+<div class="wrapper">
+  <main class="main-col">
+
+<!-- ============================================================
+     PANEL ADULTOS / ADOLESCENTES ≥ 12 ANOS
+     ============================================================ -->
+<div class="age-panel active" id="panel-adult">
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 01 · Tratamento atual</div>
+      <h2 class="section-title">O que o paciente <em>está usando</em></h2>
+      <p class="section-subtitle">Selecione o esquema atual. O Step e o Track são identificados automaticamente.</p>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="subsection-title">Está em uso de</div>
+        <select class="regimen-select" name="adult-regimen" id="adult-regimen-select">
+          <!-- preenchido por JS -->
+        </select>
+        <div class="regimen-alert" id="adult-regimen-alert"></div>
+        <div class="regimen-inferred" id="adult-regimen-inferred">
+          <strong>Identificado:</strong> <span class="r-step-text">—</span> <a onclick="toggleManualStep('adult')">[ajustar manualmente]</a>
+        </div>
+      </div>
+      <div class="subsection" id="adult-manual-step" style="display:none;">
+        <div class="subsection-title">Step atual (manual)</div>
+        <div class="segment-group" id="adult-step-group">
+          <input type="radio" name="adult-step" id="ad-step-naive" value="0" checked>
+          <label for="ad-step-naive">Virgem</label>
+          <input type="radio" name="adult-step" id="ad-step-1" value="1">
+          <label for="ad-step-1">Step 1</label>
+          <input type="radio" name="adult-step" id="ad-step-2" value="2">
+          <label for="ad-step-2">Step 2</label>
+          <input type="radio" name="adult-step" id="ad-step-3" value="3">
+          <label for="ad-step-3">Step 3</label>
+          <input type="radio" name="adult-step" id="ad-step-4" value="4">
+          <label for="ad-step-4">Step 4</label>
+          <input type="radio" name="adult-step" id="ad-step-5" value="5">
+          <label for="ad-step-5">Step 5</label>
+        </div>
+        <div class="subsection-title" style="margin-top: 14px;">Track atual</div>
+        <div class="segment-group">
+          <input type="radio" name="adult-track" id="ad-tr1" value="track1" checked>
+          <label for="ad-tr1">Track 1 · budesonida-formoterol</label>
+          <input type="radio" name="adult-track" id="ad-tr2" value="track2">
+          <label for="ad-tr2">Track 2 · beclometasona + salbutamol</label>
+        </div>
+      </div>
+      <!-- Inputs ocultos sincronizados via JS para fluxo padrão -->
+      <input type="hidden" name="adult-step-hidden" id="adult-step-hidden" value="0">
+      <input type="hidden" name="adult-track-hidden" id="adult-track-hidden" value="track2">
+
+      <div class="info-box" style="margin-top: 10px;">
+        <strong>Track 1 é o preferido pelo GINA.</strong> Usa budesonida-formoterol (Foraseq, Vannair via LME) como medicação única, tanto para manutenção quanto para resgate. Reduz exacerbações graves em 32% vs corticoide inalado + formoterol convencional na mesma dose, e em 65% as visitas a emergência vs salbutamol isolado.
+      </div>
+
+      <div class="subsection" style="margin-top: 14px;">
+        <div class="subsection-title">Disponibilidade de medicação</div>
+        <div class="segment-group">
+          <input type="radio" name="adult-tier" id="ad-t1" value="tier1">
+          <label for="ad-t1">REMUME apenas</label>
+          <input type="radio" name="adult-tier" id="ad-t2" value="tier2" checked>
+          <label for="ad-t2">+ Farmácia Popular</label>
+          <input type="radio" name="adult-tier" id="ad-t3" value="tier3">
+          <label for="ad-t3">+ LME / Paraná</label>
+        </div>
+        <div class="info-box" style="margin-top: 10px;">
+          <strong>REMUME · Farmácia Curitibana</strong> tem <strong>Beclometasona 250 mcg aerossol</strong>, <strong>salbutamol 100 mcg aerossol</strong>, prednisona/prednisolona oral, dexametasona, loratadina. Sem budesonida-formoterol, sem formoterol isolado. <strong>Farmácia Popular</strong> acrescenta beclometasona 50 e 200 mcg (doses alternativas), brometo de ipratrópio. <strong>LME (Componente Especializado, SESA Paraná)</strong> exige encaminhamento ao pneumologista para abertura · libera budesonida-formoterol, formoterol, biológicos.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 02 · Controle dos sintomas</div>
+      <h2 class="section-title">Avaliação do controle nas <em>últimas 4 semanas</em></h2>
+      <p class="section-subtitle">As quatro perguntas do GINA. Marque cada situação que ocorreu.</p>
+    </div>
+    <div class="section-body">
+      <div class="check-group">
+        <label class="check-item">
+          <input type="checkbox" name="adult-sym" value="daytime">
+          <span class="check-label">Sintomas diurnos mais de 2x/semana
+            <small>Tosse, sibilo, aperto no peito, falta de ar fora de exercício planejado</small>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-sym" value="night">
+          <span class="check-label">Algum despertar noturno por asma
+            <small>Acordar de madrugada com tosse, sibilo ou dispneia</small>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-sym" value="reliever">
+          <span class="check-label">Uso de resgate mais de 2x/semana
+            <small>Salbutamol ou budesonida-formoterol como resgate (excluindo uso pré-exercício)</small>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-sym" value="activity">
+          <span class="check-label">Limitação de atividade pela asma
+            <small>Evita esforço, parou de praticar esporte, menos disposição que o habitual</small>
+          </span>
+        </label>
+      </div>
+
+      <div class="subsection" style="margin-top: 6px;">
+        <div class="subsection-title">ACT · Asthma Control Test (opcional, complementa GINA)</div>
+        <div class="act-grid" id="act-adult">
+          <div class="act-row">
+            <div class="act-q">1. Asma impediu tarefas no trabalho/escola/casa</div>
+            <div class="act-scale">
+              <label><input type="radio" name="adult-act-1" value="1"><span>1</span><em>tempo todo</em></label>
+              <label><input type="radio" name="adult-act-1" value="2"><span>2</span><em>maior parte</em></label>
+              <label><input type="radio" name="adult-act-1" value="3"><span>3</span><em>algum tempo</em></label>
+              <label><input type="radio" name="adult-act-1" value="4"><span>4</span><em>pouco</em></label>
+              <label><input type="radio" name="adult-act-1" value="5"><span>5</span><em>nenhum</em></label>
+            </div>
+          </div>
+          <div class="act-row">
+            <div class="act-q">2. Falta de ar nas últimas 4 semanas</div>
+            <div class="act-scale">
+              <label><input type="radio" name="adult-act-2" value="1"><span>1</span><em>>1x/dia</em></label>
+              <label><input type="radio" name="adult-act-2" value="2"><span>2</span><em>1x/dia</em></label>
+              <label><input type="radio" name="adult-act-2" value="3"><span>3</span><em>3-6x/sem</em></label>
+              <label><input type="radio" name="adult-act-2" value="4"><span>4</span><em>1-2x/sem</em></label>
+              <label><input type="radio" name="adult-act-2" value="5"><span>5</span><em>nenhuma</em></label>
+            </div>
+          </div>
+          <div class="act-row">
+            <div class="act-q">3. Acordou à noite ou mais cedo por asma</div>
+            <div class="act-scale">
+              <label><input type="radio" name="adult-act-3" value="1"><span>1</span><em>4+ noites/sem</em></label>
+              <label><input type="radio" name="adult-act-3" value="2"><span>2</span><em>2-3 noites</em></label>
+              <label><input type="radio" name="adult-act-3" value="3"><span>3</span><em>1x/sem</em></label>
+              <label><input type="radio" name="adult-act-3" value="4"><span>4</span><em>1-2 vezes</em></label>
+              <label><input type="radio" name="adult-act-3" value="5"><span>5</span><em>nenhuma</em></label>
+            </div>
+          </div>
+          <div class="act-row">
+            <div class="act-q">4. Uso de medicação de resgate</div>
+            <div class="act-scale">
+              <label><input type="radio" name="adult-act-4" value="1"><span>1</span><em>3+ x/dia</em></label>
+              <label><input type="radio" name="adult-act-4" value="2"><span>2</span><em>1-2x/dia</em></label>
+              <label><input type="radio" name="adult-act-4" value="3"><span>3</span><em>2-3x/sem</em></label>
+              <label><input type="radio" name="adult-act-4" value="4"><span>4</span><em>≤1x/sem</em></label>
+              <label><input type="radio" name="adult-act-4" value="5"><span>5</span><em>nenhuma</em></label>
+            </div>
+          </div>
+          <div class="act-row">
+            <div class="act-q">5. Como você classificaria o controle da sua asma</div>
+            <div class="act-scale">
+              <label><input type="radio" name="adult-act-5" value="1"><span>1</span><em>não controlada</em></label>
+              <label><input type="radio" name="adult-act-5" value="2"><span>2</span><em>mal controlada</em></label>
+              <label><input type="radio" name="adult-act-5" value="3"><span>3</span><em>razoável</em></label>
+              <label><input type="radio" name="adult-act-5" value="4"><span>4</span><em>bem</em></label>
+              <label><input type="radio" name="adult-act-5" value="5"><span>5</span><em>completo</em></label>
+            </div>
+          </div>
+          <div class="act-result" id="adult-act-result">
+            <span class="act-score-label">Score ACT</span>
+            <span class="act-score-value">— / 25</span>
+            <span class="act-interp">preencha as 5 perguntas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 03 · Fatores de risco</div>
+      <h2 class="section-title">Risco de exacerbação <em>nos próximos meses</em></h2>
+      <p class="section-subtitle">Independente do controle dos sintomas. Cada item presente aumenta o risco.</p>
+    </div>
+    <div class="section-body">
+      <div class="check-group">
+        <label class="check-item">
+          <input type="checkbox" name="adult-risk" value="severeExac">
+          <span class="check-label"><strong>≥1 exacerbação grave nos últimos 12 meses</strong>
+            <small>Uso de corticoide oral, atendimento de urgência ou internação</small>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-risk" value="intubated">
+          <span class="check-label"><strong>História de intubação ou UTI por asma</strong>
+            <small>Em qualquer momento da vida</small>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-risk" value="sabaOveruse">
+          <span class="check-label"><strong>Uso excessivo de salbutamol</strong>
+            <small>≥3 frascos de salbutamol/ano, ou ≥1 frasco/mês (associado a aumento de mortalidade)</small>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-risk" value="adherence">
+          <span class="check-label">Adesão ruim ao CI ou técnica inalatória incorreta</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-risk" value="lowFev1">
+          <span class="check-label">VEF1 baixo (especialmente &lt;60% do predito)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-risk" value="smoking">
+          <span class="check-label">Tabagismo ativo ou cigarro eletrônico</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-risk" value="comorbidity">
+          <span class="check-label">Comorbidade relevante
+            <small>Obesidade, rinossinusite crônica, DRGE, alergia alimentar confirmada</small>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-risk" value="pregnancy">
+          <span class="check-label">Gestação</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-risk" value="psychosocial">
+          <span class="check-label">Problemas psicossociais ou socioeconômicos relevantes</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-risk" value="t2">
+          <span class="check-label">Marcadores Tipo 2 elevados
+            <small>Eosinófilos sanguíneos altos, FeNO elevado (se disponível)</small>
+          </span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 04 · Estabilidade</div>
+      <h2 class="section-title">Há <em>quanto tempo</em> nesse step?</h2>
+      <p class="section-subtitle">Crítico para decidir step-down: GINA exige ≥3 meses de bom controle e função pulmonar estável.</p>
+    </div>
+    <div class="section-body">
+      <div class="segment-group">
+        <input type="radio" name="adult-stable" id="ad-st-1" value="lt1" checked>
+        <label for="ad-st-1">&lt; 1 mês</label>
+        <input type="radio" name="adult-stable" id="ad-st-2" value="1to3">
+        <label for="ad-st-2">1 a 3 meses</label>
+        <input type="radio" name="adult-stable" id="ad-st-3" value="ge3">
+        <label for="ad-st-3">≥ 3 meses estável</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 05 · Mapa do GINA</div>
+      <h2 class="section-title">Steps de tratamento · <em>adultos e adolescentes</em></h2>
+      <p class="section-subtitle">Você está aqui · vá para aqui. Track 1 (budesonida-formoterol) é o preferido.</p>
+    </div>
+    <div class="section-body">
+      <div class="ladder-wrap">
+        <div class="ladder-tracks" id="adult-ladder-tracks">
+          <div>
+            <div class="track-header preferred">Track 1 · preferido</div>
+            <div class="ladder" id="ladder-track1"></div>
+          </div>
+          <div>
+            <div class="track-header">Track 2 · alternativo</div>
+            <div class="ladder" id="ladder-track2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="precheck" id="adult-precheck">
+      <div class="precheck-title">Antes de subir o step <em>cheque os 5 pontos</em></div>
+      <div class="precheck-sub">GINA: nunca suba step sem antes confirmar que o problema não está em outro lugar. Após corrigir, reavalie em 2 a 3 semanas.</div>
+      <div class="check-group">
+        <label class="check-item">
+          <input type="checkbox" name="adult-pre" value="diagnosis">
+          <span class="check-label">Confirmei que os sintomas são realmente de asma (Box 2-4 GINA: investigar mau controle)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-pre" value="technique">
+          <span class="check-label">Observei a técnica inalatória diretamente, com o dispositivo do paciente</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-pre" value="adherence">
+          <span class="check-label">Confirmei a adesão (perguntei sem julgamento, conferi data da última retirada na farmácia)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-pre" value="comorbidity">
+          <span class="check-label">Avaliei e tratei comorbidades (rinite, rinossinusite, DRGE, obesidade, SAOS)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="adult-pre" value="environment">
+          <span class="check-label">Investiguei exposições (tabagismo passivo, mofo, ácaros, ocupacional, animais)</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================================
+     PANEL CRIANÇAS 6-11 ANOS
+     ============================================================ -->
+<div class="age-panel" id="panel-child611">
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 01 · Tratamento atual</div>
+      <h2 class="section-title">O que a criança <em>está usando</em></h2>
+      <p class="section-subtitle">Selecione o esquema atual. O Step é identificado automaticamente.</p>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="subsection-title">Está em uso de</div>
+        <select class="regimen-select" name="c611-regimen" id="c611-regimen-select"></select>
+        <div class="regimen-alert" id="c611-regimen-alert"></div>
+        <div class="regimen-inferred" id="c611-regimen-inferred">
+          <strong>Identificado:</strong> <span class="r-step-text">—</span> <a onclick="toggleManualStep('child611')">[ajustar manualmente]</a>
+        </div>
+      </div>
+      <div class="subsection" id="c611-manual-step" style="display:none;">
+        <div class="subsection-title">Step atual (manual)</div>
+        <div class="segment-group">
+          <input type="radio" name="c611-step" id="c1-naive" value="0" checked>
+          <label for="c1-naive">Virgem</label>
+          <input type="radio" name="c611-step" id="c1-step1" value="1">
+          <label for="c1-step1">Step 1</label>
+          <input type="radio" name="c611-step" id="c1-step2" value="2">
+          <label for="c1-step2">Step 2</label>
+          <input type="radio" name="c611-step" id="c1-step3" value="3">
+          <label for="c1-step3">Step 3</label>
+          <input type="radio" name="c611-step" id="c1-step4" value="4">
+          <label for="c1-step4">Step 4</label>
+          <input type="radio" name="c611-step" id="c1-step5" value="5">
+          <label for="c1-step5">Step 5</label>
+        </div>
+      </div>
+      <div class="info-box" style="margin-top: 12px;">
+        Em criança 6-11, GINA prefere <strong>budesonida-formoterol 100/6</strong> via LME nos Steps 3 e 4 (manutenção e resgate). Step 5 não é manejável com manutenção+resgate combinada · encaminhar ao pneumopediatra.
+      </div>
+      <div class="subsection" style="margin-top: 14px;">
+        <div class="subsection-title">Disponibilidade de medicação</div>
+        <div class="segment-group">
+          <input type="radio" name="c611-tier" id="c1-t1" value="tier1">
+          <label for="c1-t1">REMUME apenas</label>
+          <input type="radio" name="c611-tier" id="c1-t2" value="tier2" checked>
+          <label for="c1-t2">+ Farmácia Popular</label>
+          <input type="radio" name="c611-tier" id="c1-t3" value="tier3">
+          <label for="c1-t3">+ LME / Paraná</label>
+        </div>
+        <div class="info-box" style="margin-top: 10px;">
+          REMUME tem <strong>Beclometasona 250 mcg aerossol</strong> e <strong>salbutamol 100 mcg aerossol</strong>. Em criança 6-11 anos, beclometasona 250 mcg/puff está no <strong>limite superior de dose baixa</strong> (Box 4-2 GINA: 100-200 mcg/dia). Farmácia Popular oferece beclometasona 50 e 200 mcg, mais flexível para essa faixa. Budesonida-formoterol só via LME.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 02 · Controle dos sintomas</div>
+      <h2 class="section-title">Controle nas <em>últimas 4 semanas</em></h2>
+      <p class="section-subtitle">Mesmas 4 perguntas do GINA, adaptadas à criança em idade escolar.</p>
+    </div>
+    <div class="section-body">
+      <div class="check-group">
+        <label class="check-item">
+          <input type="checkbox" name="c611-sym" value="daytime">
+          <span class="check-label">Sintomas diurnos mais de 2x/semana</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c611-sym" value="night">
+          <span class="check-label">Despertar noturno por asma</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c611-sym" value="reliever">
+          <span class="check-label">Uso de resgate mais de 2x/semana
+            <small>Excluir uso pré-exercício planejado</small>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c611-sym" value="activity">
+          <span class="check-label">Limitação de atividade pela asma
+            <small>Brinca menos, cansa rápido na educação física, evita esporte</small>
+          </span>
+        </label>
+      </div>
+
+      <div class="subsection" style="margin-top: 6px;">
+        <div class="subsection-title">c-ACT · Childhood ACT (opcional · 4-11 anos)</div>
+        <p style="font-size: 12px; color: var(--ink-soft); margin-bottom: 10px; line-height: 1.5;">4 perguntas para a criança (0-3) + 3 perguntas para o cuidador (0-5). Score 0-27. Bem controlada se >19.</p>
+        <div class="act-grid" id="cact-c611">
+          <div class="act-section-label">Perguntas para a criança</div>
+          <div class="act-row">
+            <div class="act-q">1. Como está sua asma hoje?</div>
+            <div class="act-scale">
+              <label><input type="radio" name="c611-cact-1" value="0"><span>0</span><em>muito ruim</em></label>
+              <label><input type="radio" name="c611-cact-1" value="1"><span>1</span><em>ruim</em></label>
+              <label><input type="radio" name="c611-cact-1" value="2"><span>2</span><em>boa</em></label>
+              <label><input type="radio" name="c611-cact-1" value="3"><span>3</span><em>muito boa</em></label>
+            </div>
+          </div>
+          <div class="act-row">
+            <div class="act-q">2. Sua asma atrapalha quando corre, faz exercício ou esporte?</div>
+            <div class="act-scale">
+              <label><input type="radio" name="c611-cact-2" value="0"><span>0</span><em>muito</em></label>
+              <label><input type="radio" name="c611-cact-2" value="1"><span>1</span><em>bastante</em></label>
+              <label><input type="radio" name="c611-cact-2" value="2"><span>2</span><em>pouco</em></label>
+              <label><input type="radio" name="c611-cact-2" value="3"><span>3</span><em>nada</em></label>
+            </div>
+          </div>
+          <div class="act-row">
+            <div class="act-q">3. Você tosse por causa da asma?</div>
+            <div class="act-scale">
+              <label><input type="radio" name="c611-cact-3" value="0"><span>0</span><em>tempo todo</em></label>
+              <label><input type="radio" name="c611-cact-3" value="1"><span>1</span><em>maior parte</em></label>
+              <label><input type="radio" name="c611-cact-3" value="2"><span>2</span><em>às vezes</em></label>
+              <label><input type="radio" name="c611-cact-3" value="3"><span>3</span><em>nunca</em></label>
+            </div>
+          </div>
+          <div class="act-row">
+            <div class="act-q">4. Você acorda à noite por causa da asma?</div>
+            <div class="act-scale">
+              <label><input type="radio" name="c611-cact-4" value="0"><span>0</span><em>tempo todo</em></label>
+              <label><input type="radio" name="c611-cact-4" value="1"><span>1</span><em>maior parte</em></label>
+              <label><input type="radio" name="c611-cact-4" value="2"><span>2</span><em>às vezes</em></label>
+              <label><input type="radio" name="c611-cact-4" value="3"><span>3</span><em>nunca</em></label>
+            </div>
+          </div>
+          <div class="act-section-label">Perguntas para o cuidador (últimas 4 semanas)</div>
+          <div class="act-row">
+            <div class="act-q">5. Quantos dias com sintomas diurnos?</div>
+            <div class="act-scale wider">
+              <label><input type="radio" name="c611-cact-5" value="0"><span>0</span><em>>19d</em></label>
+              <label><input type="radio" name="c611-cact-5" value="1"><span>1</span><em>11-18</em></label>
+              <label><input type="radio" name="c611-cact-5" value="2"><span>2</span><em>4-10</em></label>
+              <label><input type="radio" name="c611-cact-5" value="3"><span>3</span><em>1-3</em></label>
+              <label><input type="radio" name="c611-cact-5" value="4"><span>4</span><em>1d</em></label>
+              <label><input type="radio" name="c611-cact-5" value="5"><span>5</span><em>0</em></label>
+            </div>
+          </div>
+          <div class="act-row">
+            <div class="act-q">6. Quantos dias ofegou (sibilo) ?</div>
+            <div class="act-scale wider">
+              <label><input type="radio" name="c611-cact-6" value="0"><span>0</span><em>>19d</em></label>
+              <label><input type="radio" name="c611-cact-6" value="1"><span>1</span><em>11-18</em></label>
+              <label><input type="radio" name="c611-cact-6" value="2"><span>2</span><em>4-10</em></label>
+              <label><input type="radio" name="c611-cact-6" value="3"><span>3</span><em>1-3</em></label>
+              <label><input type="radio" name="c611-cact-6" value="4"><span>4</span><em>1d</em></label>
+              <label><input type="radio" name="c611-cact-6" value="5"><span>5</span><em>0</em></label>
+            </div>
+          </div>
+          <div class="act-row">
+            <div class="act-q">7. Quantos dias acordou à noite?</div>
+            <div class="act-scale wider">
+              <label><input type="radio" name="c611-cact-7" value="0"><span>0</span><em>>19d</em></label>
+              <label><input type="radio" name="c611-cact-7" value="1"><span>1</span><em>11-18</em></label>
+              <label><input type="radio" name="c611-cact-7" value="2"><span>2</span><em>4-10</em></label>
+              <label><input type="radio" name="c611-cact-7" value="3"><span>3</span><em>1-3</em></label>
+              <label><input type="radio" name="c611-cact-7" value="4"><span>4</span><em>1d</em></label>
+              <label><input type="radio" name="c611-cact-7" value="5"><span>5</span><em>0</em></label>
+            </div>
+          </div>
+          <div class="act-result" id="c611-cact-result">
+            <span class="act-score-label">Score c-ACT</span>
+            <span class="act-score-value">— / 27</span>
+            <span class="act-interp">preencha todas as perguntas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 03 · Fatores de risco</div>
+      <h2 class="section-title">Risco de exacerbação</h2>
+      <p class="section-subtitle">Específicos da criança em idade escolar. Considere também o ambiente domiciliar.</p>
+    </div>
+    <div class="section-body">
+      <div class="check-group">
+        <label class="check-item">
+          <input type="checkbox" name="c611-risk" value="severeExac">
+          <span class="check-label"><strong>≥1 exacerbação grave nos últimos 12 meses</strong>
+            <small>Corticoide oral, atendimento de urgência ou internação</small>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c611-risk" value="adherence">
+          <span class="check-label">Adesão ruim ou técnica incorreta com espaçador</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c611-risk" value="exposure">
+          <span class="check-label">Tabagismo passivo em casa ou no carro</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c611-risk" value="allergen">
+          <span class="check-label">Exposição a alérgenos com sensibilização confirmada
+            <small>Ácaros, mofo, animais, baratas</small>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c611-risk" value="pollution">
+          <span class="check-label">Poluição do ar (proximidade de via expressa, poeira)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c611-risk" value="lowLung">
+          <span class="check-label">Função pulmonar baixa (se espirometria disponível)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c611-risk" value="psychosocial">
+          <span class="check-label">Vulnerabilidade familiar ou social</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 04 · Estabilidade</div>
+      <h2 class="section-title">Há <em>quanto tempo</em> nesse step?</h2>
+      <p class="section-subtitle">Step-down só após ≥3 meses de bom controle.</p>
+    </div>
+    <div class="section-body">
+      <div class="segment-group">
+        <input type="radio" name="c611-stable" id="c1-st-1" value="lt1" checked>
+        <label for="c1-st-1">&lt; 1 mês</label>
+        <input type="radio" name="c611-stable" id="c1-st-2" value="1to3">
+        <label for="c1-st-2">1 a 3 meses</label>
+        <input type="radio" name="c611-stable" id="c1-st-3" value="ge3">
+        <label for="c1-st-3">≥ 3 meses estável</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 05 · Mapa do GINA</div>
+      <h2 class="section-title">Steps de tratamento · <em>crianças 6 a 11</em></h2>
+      <p class="section-subtitle">Track único com opções por step. Doses de CI sempre baixas (Box 4-2 GINA).</p>
+    </div>
+    <div class="section-body">
+      <div class="ladder-wrap">
+        <div class="ladder-tracks single">
+          <div>
+            <div class="track-header preferred">Steps de tratamento</div>
+            <div class="ladder" id="ladder-c611"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="precheck" id="c611-precheck">
+      <div class="precheck-title">Antes de subir o step <em>cheque os 5 pontos</em></div>
+      <div class="precheck-sub">Em criança o problema costuma ser técnica com espaçador ou ambiente domiciliar, não medicação insuficiente.</div>
+      <div class="check-group">
+        <label class="check-item">
+          <input type="checkbox" name="c611-pre" value="diagnosis">
+          <span class="check-label">Confirmei o diagnóstico (descartei tosse pós-viral, rinite, refluxo, corpo estranho)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c611-pre" value="technique">
+          <span class="check-label">Observei a técnica com espaçador (5 inspirações por puff em inspiratórias correntes)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c611-pre" value="adherence">
+          <span class="check-label">Conversei com criança e responsável sobre adesão real (não apenas “toma direitinho”)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c611-pre" value="environment">
+          <span class="check-label">Investiguei tabagismo passivo, mofo, animais, ácaros</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c611-pre" value="rhinitis">
+          <span class="check-label">Tratei rinite alérgica concomitante (corticoide nasal, anti-histamínico)</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================================
+     PANEL CRIANÇAS ≤ 5 ANOS
+     ============================================================ -->
+<div class="age-panel" id="panel-child5">
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 01 · Tratamento atual</div>
+      <h2 class="section-title">O que a criança <em>está usando</em></h2>
+      <p class="section-subtitle">Apenas 4 steps nessa faixa. Manutenção+resgate combinada não é recomendada (estudos em andamento).</p>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="subsection-title">Está em uso de</div>
+        <select class="regimen-select" name="c5-regimen" id="c5-regimen-select"></select>
+        <div class="regimen-alert" id="c5-regimen-alert"></div>
+        <div class="regimen-inferred" id="c5-regimen-inferred">
+          <strong>Identificado:</strong> <span class="r-step-text">—</span> <a onclick="toggleManualStep('child5')">[ajustar manualmente]</a>
+        </div>
+      </div>
+      <div class="subsection" id="c5-manual-step" style="display:none;">
+        <div class="subsection-title">Step atual (manual)</div>
+        <div class="segment-group">
+          <input type="radio" name="c5-step" id="c5-naive" value="0" checked>
+          <label for="c5-naive">Virgem</label>
+          <input type="radio" name="c5-step" id="c5-step1" value="1">
+          <label for="c5-step1">Step 1</label>
+          <input type="radio" name="c5-step" id="c5-step2" value="2">
+          <label for="c5-step2">Step 2</label>
+          <input type="radio" name="c5-step" id="c5-step3" value="3">
+          <label for="c5-step3">Step 3</label>
+          <input type="radio" name="c5-step" id="c5-step4" value="4">
+          <label for="c5-step4">Step 4</label>
+        </div>
+      </div>
+      <div class="info-box" style="margin-top: 12px;">
+        <strong>Princípio nessa faixa:</strong> beclometasona em dose baixa, sempre com espaçador (com ou sem máscara, conforme idade). Salbutamol é resgate. Step 3 e 4 implicam encaminhamento ao especialista.
+      </div>
+      <div class="subsection" style="margin-top: 14px;">
+        <div class="subsection-title">Disponibilidade de medicação</div>
+        <div class="segment-group">
+          <input type="radio" name="c5-tier" id="c5-t1" value="tier1">
+          <label for="c5-t1">REMUME apenas</label>
+          <input type="radio" name="c5-tier" id="c5-t2" value="tier2" checked>
+          <label for="c5-t2">+ Farmácia Popular</label>
+          <input type="radio" name="c5-tier" id="c5-t3" value="tier3">
+          <label for="c5-t3">+ LME / Paraná</label>
+        </div>
+        <div class="info-box" style="margin-top: 10px;">
+          REMUME tem salbutamol 100 mcg aerossol e beclometasona 250 mcg. <strong>Atenção:</strong> beclometasona 250 mcg é dose ALTA para essa faixa · dose baixa nessa idade é beclometasona 100 mcg padrão ou 50 mcg extrafine. Sempre prescrever beclometasona 50 mcg via Farmácia Popular e usar espaçador com máscara.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 02 · Controle dos sintomas</div>
+      <h2 class="section-title">Controle nas <em>últimas 4 semanas</em></h2>
+      <p class="section-subtitle">Pergunte ao cuidador. As perguntas são adaptadas para pré-escolar.</p>
+    </div>
+    <div class="section-body">
+      <div class="check-group">
+        <label class="check-item">
+          <input type="checkbox" name="c5-sym" value="daytime">
+          <span class="check-label">Sintomas diurnos mais de 2x/semana
+            <small>Tosse, sibilo, cansaço para respirar</small>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c5-sym" value="night">
+          <span class="check-label">Despertar ou tosse noturna por asma</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c5-sym" value="reliever">
+          <span class="check-label">Necessidade de salbutamol mais de 2x/semana
+            <small>Excluir uso pré-exercício</small>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c5-sym" value="activity">
+          <span class="check-label">Limitação de atividade
+            <small>Corre/brinca menos que outras crianças, cansa rápido em caminhadas, recusa brincadeira</small>
+          </span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 03 · Fatores de risco</div>
+      <h2 class="section-title">Risco de exacerbação</h2>
+      <p class="section-subtitle">Em pré-escolar, viral é o gatilho dominante. Atenção ao início da estação de infecções respiratórias.</p>
+    </div>
+    <div class="section-body">
+      <div class="check-group">
+        <label class="check-item">
+          <input type="checkbox" name="c5-risk" value="severeExac">
+          <span class="check-label"><strong>≥1 episódio grave nos últimos 12 meses</strong>
+            <small>Corticoide oral, atendimento em emergência ou internação</small>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c5-risk" value="season">
+          <span class="check-label">Início da estação habitual de crises (especialmente outono/inverno)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c5-risk" value="tobacco">
+          <span class="check-label"><strong>Tabagismo passivo no domicílio</strong></span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c5-risk" value="indoor">
+          <span class="check-label">Alérgenos domiciliares
+            <small>Ácaros, baratas, mofo, animais, especialmente combinados com infecção viral</small>
+          </span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c5-risk" value="adherence">
+          <span class="check-label">Adesão ruim ou técnica incorreta (espaçador com máscara em <4 anos)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c5-risk" value="vulnerable">
+          <span class="check-label">Vulnerabilidade familiar ou social significativa</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c5-risk" value="bronchiolitis">
+          <span class="check-label">Bronquiolite grave em lactente
+            <small>Fator de risco para limitação de fluxo aéreo persistente</small>
+          </span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 04 · Estabilidade</div>
+      <h2 class="section-title">Há <em>quanto tempo</em> nesse step?</h2>
+      <p class="section-subtitle">Antes do step-down nessa faixa, considerar ensaio terapêutico de 2 a 3 meses em controle bom.</p>
+    </div>
+    <div class="section-body">
+      <div class="segment-group">
+        <input type="radio" name="c5-stable" id="c5-st-1" value="lt1" checked>
+        <label for="c5-st-1">&lt; 1 mês</label>
+        <input type="radio" name="c5-stable" id="c5-st-2" value="1to3">
+        <label for="c5-st-2">1 a 3 meses</label>
+        <input type="radio" name="c5-stable" id="c5-st-3" value="ge3">
+        <label for="c5-st-3">≥ 3 meses estável</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">Etapa 05 · Mapa do GINA</div>
+      <h2 class="section-title">Steps de tratamento · <em>crianças ≤ 5 anos</em></h2>
+      <p class="section-subtitle">4 steps. Step 3 ou 4 implicam encaminhamento.</p>
+    </div>
+    <div class="section-body">
+      <div class="ladder-wrap">
+        <div class="ladder-tracks single">
+          <div>
+            <div class="track-header preferred">Steps de tratamento</div>
+            <div class="ladder" id="ladder-c5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="precheck" id="c5-precheck">
+      <div class="precheck-title">Antes de subir o step <em>cheque os 5 pontos</em></div>
+      <div class="precheck-sub">Em pré-escolar, atenção: confirmar que é asma e não outra causa de sibilância recorrente.</div>
+      <div class="check-group">
+        <label class="check-item">
+          <input type="checkbox" name="c5-pre" value="diagnosis">
+          <span class="check-label">Reavaliei o diagnóstico (sibilância induzida por vírus, refluxo, corpo estranho, fibrose cística)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c5-pre" value="technique">
+          <span class="check-label">Observei a técnica com espaçador e máscara (vedação correta na face, 5 a 6 ciclos respiratórios por puff)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c5-pre" value="adherence">
+          <span class="check-label">Confirmei adesão diária com responsável (rotina, quem aplica, em qual horário)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c5-pre" value="tobacco">
+          <span class="check-label">Investiguei tabagismo no domicílio ou no carro (incluindo cigarro eletrônico)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" name="c5-pre" value="referral">
+          <span class="check-label">Considerei encaminhamento a pneumopediatra (Step 3 já indica avaliação especializada)</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================================
+     SEÇÃO PLANO DE AÇÃO POR ESCRITO
+     ============================================================ -->
+<section class="section" id="action-plan-section">
+  <div class="section-header">
+    <div class="section-num">Plano de ação · entregar ao paciente</div>
+    <h2 class="section-title">Plano de ação por <em>escrito</em></h2>
+    <p class="section-subtitle">Personalizado pelo regime escolhido. Verde, amarelo, vermelho. Atualiza automaticamente conforme o tratamento recomendado.</p>
+  </div>
+  <div class="section-body">
+    <div id="action-plan-empty" class="info-box" style="margin: 0;">
+      Preencha o tratamento atual e a avaliação de controle nas etapas anteriores para gerar o plano.
+    </div>
+    <div id="action-plan-content" style="display:none;">
+      <div class="zone zone-green">
+        <div class="zone-head">
+          <span class="zone-dot"></span>
+          <div>
+            <div class="zone-title">Verde · estou bem</div>
+            <div class="zone-sub">Sem sintomas ou raros, durmo bem, faço minhas atividades sem dificuldade.</div>
+          </div>
+        </div>
+        <div class="zone-body" id="ap-green"></div>
+      </div>
+
+      <div class="zone zone-yellow">
+        <div class="zone-head">
+          <span class="zone-dot"></span>
+          <div>
+            <div class="zone-title">Amarelo · estou piorando</div>
+            <div class="zone-sub">Tosse mais frequente, acordo à noite, falta de ar com esforço pequeno, uso resgate todo dia, gripe começando.</div>
+          </div>
+        </div>
+        <div class="zone-body" id="ap-yellow"></div>
+      </div>
+
+      <div class="zone zone-red">
+        <div class="zone-head">
+          <span class="zone-dot"></span>
+          <div>
+            <div class="zone-title">Vermelho · crise · procurar atendimento</div>
+            <div class="zone-sub">Falta de ar intensa, não consigo falar frases inteiras, lábios ou unhas roxos, resgate não alivia, peito muito apertado.</div>
+          </div>
+        </div>
+        <div class="zone-body" id="ap-red"></div>
+      </div>
+
+      <div class="ap-actions">
+        <button class="copy-btn" id="copy-action-plan" onclick="copyActionPlan()">Copiar plano de ação</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <aside class="side-col">
+    <div class="result-card" id="result-card" data-action="incomplete">
+      <div class="result-label">Recomendação</div>
+      <div class="result-action" id="result-action"><em>Aguardando</em> dados</div>
+      <div class="result-bar"></div>
+      <div class="result-section">
+        <div class="result-section-title">Status do paciente</div>
+        <div class="result-meta-item"><strong>Faixa etária</strong> <span id="r-age">—</span></div>
+        <div class="result-meta-item"><strong>Step atual</strong> <span id="r-step">—</span></div>
+        <div class="result-meta-item"><strong>Controle</strong> <span id="r-control">—</span></div>
+        <div class="result-meta-item"><strong>Risco</strong> <span id="r-risk">—</span></div>
+        <div class="result-meta-item"><strong>Estabilidade</strong> <span id="r-stable">—</span></div>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">Justificativa</div>
+        <ul class="result-reasons-list" id="r-reasons">
+          <li>Preencha as etapas para gerar a decisão</li>
+        </ul>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">Conduta sugerida</div>
+        <div id="r-conduct" style="font-size: 13px; line-height: 1.5; color: var(--ink);">—</div>
+      </div>
+      <div class="result-section">
+        <div class="result-section-title">Reavaliação</div>
+        <div id="r-review" style="font-size: 13px; color: var(--ink);">—</div>
+      </div>
+      <div class="result-section">
+        <div class="copy-btn-group">
+          <button class="copy-btn copy-btn-half" id="copy-a" onclick="copyAvaliacao()" disabled>Copiar #A</button>
+          <button class="copy-btn copy-btn-half" id="copy-p" onclick="copyPlano()" disabled>Copiar #P</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer class="footnote">
+  <p><strong>Referências.</strong> Global Initiative for Asthma. Global Strategy for Asthma Management and Prevention, 2026 update. Disponível em ginasthma.org. Boxes principais utilizados: 2-2 (avaliação de controle GINA), 4-2 (doses de corticoides inalados), 4-4 e 4-6 (Track 1 e 2 adultos/adolescentes), 4-8 (doses de budesonida-formoterol), 4-12 (crianças 6 a 11), 4-13 (redução de step adultos), 11-1 a 11-3 (crianças ≤5 anos). Escores numéricos validados pelo GINA: ACT (Asthma Control Test, ≥12 anos, score 5-25, ponto de corte 20) e c-ACT (Childhood ACT, 4-11 anos, score 0-27, ponto de corte 19).</p>
+  <p style="margin-top: 8px;"><strong>Disponibilidade SUS Curitiba.</strong> REMUME conforme Farmácia Curitibana (saude.curitiba.pr.gov.br/conteudo/farmacia-curitibana/1051): beclometasona 250 mcg aerossol e salbutamol 100 mcg aerossol disponíveis na unidade. Farmácia Popular conforme elenco vigente. Componente Especializado (LME) conforme protocolos da SESA Paraná, com necessidade de espirometria e prescrição por especialista.</p>
+  <p style="margin-top: 8px;"><strong>Atenção.</strong> Esta ferramenta apoia o raciocínio clínico mas não substitui o julgamento individual. Sempre verificar disponibilidade local e atualizada das medicações antes de prescrever.</p>
+  <p class="footnote-sig">Vibecodado com Claude</p>
+</footer>
+
+
+<script>
+/* ============================================================
+   PLANO DE AÇÃO POR ESCRITO
+   ============================================================ */
+function generateActionPlan(state, rec) {
+  // Decidir o esquema-base do plano: usar o RECOMENDADO (depois da consulta)
+  const step = rec.toStep;
+  const track = state.track;
+  const age = state.age;
+  const tier = state.tier;
+
+  // Identificar cenário de prescrição
+  const isMart = track === 'track1' && step >= 3;
+  const isAirOnly = track === 'track1' && (step === 1 || step === 2);
+  const isTrack2Step1 = track === 'track2' && step === 1;
+  const isTrack2Step2 = track === 'track2' && step === 2;
+  const isTrack2Step3plus = track === 'track2' && step >= 3 && step < 5;
+  const isChild5Step3 = age === 'child5' && step === 3;
+  const isChild5 = age === 'child5';
+  const isChild611 = age === 'child611';
+  const isAdult = age === 'adult';
+  const maxRescue = (isAdult || isChild611) ? 12 : 8;
+
+  let green = [];
+  let yellow = [];
+  let red = [];
+
+  // ---------- ZONA VERDE ----------
+  if (step === 0) {
+    green.push('Você ainda não recebeu medicação de manutenção. Iniciaremos hoje.');
+  } else if (isMart) {
+    if (isChild611) {
+      const inhMaint = step === 3 ? '1 inalação' : '1 inalação 2x ao dia (manhã e noite)';
+      green.push(`<strong>Budesonida-formoterol 100/6 mcg</strong> em cápsula inalante: <strong>${inhMaint}</strong>${step === 3 ? ' ao dia (manhã)' : ''}.`);
+    } else {
+      const inhMaint = step === 3 ? '1 inalação 1 a 2x ao dia (manhã, ou manhã e noite)' : '2 inalações 2x ao dia (manhã e noite)';
+      green.push(`<strong>Budesonida-formoterol 200/6 mcg</strong> em cápsula inalante: <strong>${inhMaint}</strong>.`);
+    }
+    green.push('A mesma medicação serve de resgate. Se sentir falta de ar, sibilo ou aperto: <strong>1 inalação extra</strong> (pode repetir após 3 minutos).');
+    green.push('Não precisa de espaçador (cápsula é pó seco, inalado diretamente).');
+  } else if (isAirOnly) {
+    if (isChild611) green.push('<strong>Budesonida-formoterol 100/6 mcg</strong> em cápsula inalante: <strong>1 inalação somente quando sentir sintoma</strong>. Sem manutenção diária.');
+    else green.push('<strong>Budesonida-formoterol 200/6 mcg</strong> em cápsula inalante: <strong>1 inalação somente quando sentir sintoma</strong>. Sem manutenção diária.');
+    green.push('Não precisa de espaçador (cápsula é pó seco).');
+  } else if (isTrack2Step1) {
+    green.push('<strong>Beclometasona 250 mcg</strong> spray e <strong>salbutamol 100 mcg</strong> spray, juntos: <strong>1 puff de cada</strong>, somente quando sentir sintoma. Sempre com espaçador.');
+    green.push('Sem manutenção diária. A beclometasona acoplada ao salbutamol substitui o uso isolado do salbutamol.');
+  } else if (isTrack2Step2) {
+    if (isAdult) {
+      green.push('<strong>Beclometasona 250 mcg</strong> spray: <strong>1 puff pela manhã</strong> (ou 1 puff de manhã e 1 puff à noite, conforme orientação). Sempre com espaçador.');
+      green.push('<strong>Salbutamol 100 mcg</strong> spray: <strong>1 a 2 puffs</strong> com espaçador, somente se sentir falta de ar ou tosse.');
+    } else if (isChild611) {
+      const dose = tier === 'tier1' ? 'beclometasona 250 1 puff de manhã' : 'beclometasona 50 mcg 1 puff de manhã + 1 puff à noite (total 2 puffs/dia)';
+      green.push(`<strong>Beclometasona</strong> spray: <strong>${dose}</strong>. Sempre com espaçador.`);
+      green.push('<strong>Salbutamol 100 mcg</strong> spray: <strong>1 a 2 puffs</strong> com espaçador, somente em crise.');
+    } else {
+      green.push('<strong>Beclometasona 50 mcg</strong> spray: <strong>1 puff de manhã + 1 puff à noite</strong> (total 2 puffs/dia). Sempre com espaçador e <strong>máscara facial</strong>.');
+      green.push('<strong>Salbutamol 100 mcg</strong> spray: <strong>1 a 2 puffs</strong> com espaçador e máscara, somente em crise.');
+    }
+  } else if (isChild5Step3) {
+    green.push('<strong>Beclometasona 50 mcg</strong> spray: <strong>2 puffs de manhã + 2 puffs à noite</strong> (total 4 puffs/dia, 200 mcg/dia). Sempre com espaçador e máscara facial.');
+    green.push('<strong>Salbutamol 100 mcg</strong> spray: <strong>1 a 2 puffs</strong> com espaçador e máscara, somente em crise.');
+  } else if (isTrack2Step3plus) {
+    green.push('<strong>Esquema com formoterol via LME</strong> conforme prescrição da pneumologia. Beclometasona ou budesonida em manutenção diária + formoterol + salbutamol como resgate. Sempre com espaçador para os sprays.');
+  }
+  // Step 5 ou casos refer (sobrescreve)
+  if (step === 5 || rec.action === 'urgent') {
+    green = ['<strong>Em acompanhamento com pneumologia</strong>: seguir prescrição da especialidade.', 'Manter <strong>salbutamol 100 mcg</strong> spray com espaçador para resgate (1 a 2 puffs).'];
+  }
+
+  // ---------- ZONA AMARELA ----------
+  if (step === 5 || rec.action === 'urgent') {
+    yellow.push('<strong>Manter a medicação prescrita pela pneumologia.</strong>');
+    yellow.push('<strong>Salbutamol 100 mcg</strong>: 2 a 4 puffs com espaçador, pode repetir a cada 4 horas se precisar.');
+    yellow.push('<strong>Procurar a pneumologia ou unidade básica em até 24 horas</strong> se sintomas estão piorando.');
+  } else if (isMart) {
+    yellow.push('<strong>Mantenha a manutenção</strong> (não pare nem reduza).');
+    yellow.push(`<strong>Aumente as inalações de resgate</strong> da mesma cápsula conforme precisar. Pode chegar a até <strong>${maxRescue} inalações no total no dia</strong>, somando manutenção + resgate.`);
+    yellow.push('Se está usando <strong>4 ou mais inalações de resgate por dia</strong> por 2 dias seguidos: <strong>marque consulta na unidade dentro de 1 a 2 dias</strong>.');
+  } else if (isAirOnly) {
+    yellow.push(`<strong>Aumente as inalações conforme a necessidade</strong>, até no máximo <strong>${maxRescue} no dia</strong>. Cada inalação já trata a inflamação além de aliviar o sintoma.`);
+    yellow.push('Se precisou usar mais de 4 inalações em um dia, ou se os sintomas duram mais de 2 dias: <strong>marque consulta na unidade</strong>.');
+  } else {
+    // Track 2 - Pacientes com beclometasona + salbutamol
+    if (isChild5) {
+      yellow.push('<strong>Aumente a beclometasona</strong>: dobre a dose habitual por <strong>7 a 14 dias</strong> (se faz 1 puff 2x/dia, faça 2 puffs 2x/dia). Sempre com espaçador e máscara.');
+      yellow.push('<strong>Salbutamol</strong>: 2 a 4 puffs com espaçador e máscara, pode repetir após 4 horas se necessário.');
+      yellow.push('<strong>Marque consulta na unidade em 24 a 48 horas</strong>. Se não melhorar em 48 horas, ir antes.');
+    } else if (isChild611) {
+      yellow.push('<strong>Aumente a beclometasona</strong>: dobre a dose habitual por 7 a 14 dias. Sempre com espaçador.');
+      yellow.push('<strong>Salbutamol 100 mcg</strong>: 2 a 4 puffs com espaçador, pode repetir a cada 4 horas se necessário.');
+      yellow.push('<strong>Se não melhorar em 48 horas, marque consulta na unidade.</strong>');
+    } else {
+      yellow.push('<strong>Aumente a beclometasona</strong>: 1 puff 4x ao dia (a cada 6 horas) por <strong>7 a 14 dias</strong>. Sempre com espaçador.');
+      yellow.push('<strong>Salbutamol 100 mcg</strong>: 2 a 4 puffs com espaçador, pode repetir a cada 4 horas se necessário.');
+      yellow.push('<strong>Se não melhorar em 48 horas, marque consulta na unidade.</strong>');
+      yellow.push('<em>Se já tiver prednisona prescrita pela equipe para uso em piora</em>: 40 a 50 mg/dia por 5 a 7 dias.');
+    }
+  }
+
+  // ---------- ZONA VERMELHA ----------
+  red.push('<strong>Sinais de alarme</strong>: não consegue falar frases inteiras sem parar para respirar; lábios, língua ou unhas com cor roxa ou azulada; agitação ou sonolência; o salbutamol não alivia; tórax muito apertado e com chiado intenso.');
+  if ((isMart || isAirOnly) && step !== 5 && rec.action !== 'urgent') {
+    red.push(`<strong>Use o resgate</strong>: 1 inalação da cápsula a cada 3 a 5 minutos, até no máximo ${maxRescue} no dia.`);
+    red.push('<strong>Mesmo assim, vá para serviço de urgência</strong>: ligue 192 (SAMU) ou vá imediatamente à UPA mais próxima.');
+  } else {
+    if (isChild5) {
+      red.push('<strong>Salbutamol 100 mcg</strong>: 4 a 8 puffs com espaçador e máscara, repetidos a cada 20 minutos enquanto for à unidade.');
+    } else {
+      red.push('<strong>Salbutamol 100 mcg</strong>: 4 a 8 puffs com espaçador, podem ser repetidos a cada 20 minutos.');
+    }
+    red.push('<strong>Vá imediatamente</strong> à UPA mais próxima ou ligue 192 (SAMU).');
+  }
+  red.push('<strong>Não dirija</strong> em crise. Peça que alguém leve ou chame socorro.');
+
+  return { green, yellow, red };
+}
+
+function buildActionPlanText(state, rec) {
+  const plan = generateActionPlan(state, rec);
+  const strip = s => s.replace(/<[^>]*>/g, '');
+
+  let txt = 'PLANO DE AÇÃO · ASMA\n';
+  txt += '\n';
+  txt += 'VERDE · estou bem\n';
+  txt += 'Sem sintomas ou raros, durmo bem, faço minhas atividades normalmente.\n';
+  plan.green.forEach(s => txt += '- ' + strip(s) + '\n');
+  txt += '\n';
+  txt += 'AMARELO · estou piorando\n';
+  txt += 'Tosse mais frequente, acordo à noite, falta de ar com esforço pequeno, uso resgate todo dia, gripe começando.\n';
+  plan.yellow.forEach(s => txt += '- ' + strip(s) + '\n');
+  txt += '\n';
+  txt += 'VERMELHO · crise · procurar atendimento\n';
+  txt += 'Falta de ar intensa, não consigo falar frases inteiras, lábios ou unhas roxos, resgate não alivia.\n';
+  plan.red.forEach(s => txt += '- ' + strip(s) + '\n');
+  return txt;
+}
+
+function renderActionPlan(state, rec) {
+  const empty = document.getElementById('action-plan-empty');
+  const content = document.getElementById('action-plan-content');
+  if (!empty || !content) return;
+
+  if (rec.action === 'incomplete') {
+    empty.style.display = 'block';
+    content.style.display = 'none';
+    return;
+  }
+
+  empty.style.display = 'none';
+  content.style.display = 'block';
+
+  const plan = generateActionPlan(state, rec);
+  document.getElementById('ap-green').innerHTML = '<ul>' + plan.green.map(s => `<li>${s}</li>`).join('') + '</ul>';
+  document.getElementById('ap-yellow').innerHTML = '<ul>' + plan.yellow.map(s => `<li>${s}</li>`).join('') + '</ul>';
+  document.getElementById('ap-red').innerHTML = '<ul>' + plan.red.map(s => `<li>${s}</li>`).join('') + '</ul>';
+}
+
+/* Helper robusto para copiar texto, com fallback via execCommand */
+function robustCopy(txt) {
+  // Tentativa 1: Clipboard API moderna
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(txt).then(() => true).catch(() => fallbackExecCopy(txt));
+  }
+  // Tentativa 2: fallback direto
+  return Promise.resolve(fallbackExecCopy(txt));
+}
+
+function fallbackExecCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '0';
+  ta.style.left = '0';
+  ta.style.opacity = '0';
+  ta.style.pointerEvents = 'none';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, txt.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function copyActionPlan() {
+  const state = getState();
+  const rec = getRecommendation(state);
+  if (rec.action === 'incomplete') return;
+  const txt = buildActionPlanText(state, rec);
+  const btn = document.getElementById('copy-action-plan');
+
+  Promise.resolve(robustCopy(txt)).then(ok => {
+    if (ok !== false) {
+      btn.classList.add('copied');
+      btn.textContent = 'Plano copiado ✓';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.textContent = 'Copiar plano de ação';
+      }, 2400);
+    } else {
+      btn.textContent = 'Selecione o texto e copie manualmente';
+      setTimeout(() => { btn.textContent = 'Copiar plano de ação'; }, 3000);
+    }
+  });
+}
+
+/* ============================================================
+   PLANO DE AÇÃO · FIM
+   ============================================================ */
+/* ============================================================
+   FORMATAÇÃO PARA PRONTUÁRIO · #A e #P em parágrafos curtos
+   ============================================================ */
+function formatAvaliacao(state, rec) {
+  // Parágrafo curto, descritivo, em estilo médico (não 1ª pessoa)
+  const ageWord = {adult: 'asma', child611: 'asma em criança escolar', child5: 'sibilância recorrente compatível com asma'}[state.age];
+  const ctrlWord = rec.control.label.toLowerCase();
+  const riskWord = rec.risk.label.toLowerCase();
+  const stableMap = {lt1: 'há menos de 1 mês', '1to3': 'há 1 a 3 meses', ge3: 'estável há ao menos 3 meses'};
+
+  let regimeAtual = '';
+  if (state.step === 0) {
+    regimeAtual = 'paciente virgem de tratamento';
+  } else {
+    const stepData = getStepData(state.age, state.step, state.track);
+    const trackTxt = state.age === 'adult' ? (state.track === 'track1' ? ', Track 1' : ', Track 2') : '';
+    regimeAtual = `em uso atual de ${stepData.name.toLowerCase()} (Step ${state.step}${trackTxt})`;
+  }
+
+  let scoreTxt = '';
+  if (state.actScore !== null) {
+    const scoreName = state.age === 'adult' ? 'ACT' : 'c-ACT';
+    scoreTxt = `, ${scoreName} ${state.actScore}/${state.actMax}`;
+  }
+
+  let txt = `${ageWord.charAt(0).toUpperCase() + ageWord.slice(1)} ${ctrlWord} (${rec.control.n}/4 critérios GINA${scoreTxt}), com risco ${riskWord} de exacerbação, ${regimeAtual}, quadro ${stableMap[state.stable]}`;
+
+  // Adicionar 1-2 fatores de risco mais relevantes se houver
+  const riskHighlights = [];
+  if (state.risks.includes('severeExac')) riskHighlights.push('exacerbação grave nos últimos 12 meses');
+  if (state.risks.includes('intubated')) riskHighlights.push('história de intubação por asma');
+  if (state.risks.includes('sabaOveruse')) riskHighlights.push('uso excessivo de salbutamol');
+  if (state.risks.includes('smoking') || state.risks.includes('tobacco') || state.risks.includes('exposure')) riskHighlights.push('exposição a tabaco');
+  if (state.risks.includes('adherence')) riskHighlights.push('adesão ou técnica inalatória inadequadas');
+  if (state.risks.includes('pregnancy')) riskHighlights.push('gestante');
+
+  if (riskHighlights.length > 0) {
+    txt += `; destaca-se ${riskHighlights.slice(0, 2).join(' e ')}`;
+  }
+
+  txt += '.';
+  return txt;
+}
+
+function formatPlano(state, rec) {
+  // Helper: remove HTML preservando espaços (br vira espaço, &nbsp; também)
+  const stripHtml = s => s
+    .replace(/<br\s*\/?\s*>/gi, ' ')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const pos = getPosology(state.age, rec.toStep, state.track, state.tier);
+  const posText = stripHtml(pos.text).replace(/\s*\.\s*$/, '');
+
+  // Pegar só a primeira frase do reviewText (até o primeiro ponto seguido de espaço)
+  let reviewRaw = stripHtml(getReview(rec));
+  const firstStop = reviewRaw.indexOf('. ');
+  let reviewText = firstStop > 0 ? reviewRaw.substring(0, firstStop) : reviewRaw.replace(/\.\s*$/, '');
+  // Garantir que comece em minúscula para encaixar após "Reavaliação"
+  reviewText = reviewText.charAt(0).toLowerCase() + reviewText.slice(1);
+
+  let parts = [];
+
+  if (rec.action === 'urgent') {
+    parts.push('Encaminho com urgência à pneumologia para avaliação de biológico');
+    parts.push('Mantenho salbutamol 100 mcg como resgate até a consulta especializada');
+    parts.push('Oriento técnica inalatória com espaçador e sinais de alarme');
+    parts.push('Entrego plano de ação por escrito');
+  } else if (pos.ok === false) {
+    parts.push(`Encaminho à pneumologia para abertura de LME, dada a indicação de Step ${rec.toStep} não manejável no tier atual de disponibilidade`);
+    if (rec.fromStep > 0 && state.step > 0) {
+      parts.push('Mantenho o esquema atual no aguardo da consulta especializada');
+    } else {
+      parts.push('Inicio salbutamol 100 mcg como resgate no aguardo da consulta');
+    }
+    parts.push('Oriento técnica inalatória com espaçador, adesão diária e identificação de gatilhos');
+    parts.push('Entrego plano de ação por escrito');
+  } else if (rec.action === 'initial') {
+    parts.push(`Prescrevo início no Step ${rec.toStep}: ${posText}`);
+    parts.push('Oriento técnica inalatória com espaçador, adesão diária à manutenção mesmo sem sintomas, e identificação de gatilhos');
+    parts.push('Entrego plano de ação por escrito');
+    parts.push(`Reavaliação ${reviewText}`);
+  } else if (rec.action === 'step-up') {
+    parts.push(`Prescrevo step-up para Step ${rec.toStep}: ${posText}`);
+    parts.push('Reforço técnica inalatória, adesão, e investigo comorbidades (rinite, DRGE, obesidade) e exposições ambientais antes de considerar nova subida');
+    parts.push('Entrego plano de ação por escrito atualizado');
+    parts.push(`Reavaliação ${reviewText}`);
+  } else if (rec.action === 'step-down') {
+    parts.push(`Prescrevo step-down para Step ${rec.toStep}: ${posText}`);
+    parts.push('Garanto medicação suficiente para retomar o step prévio em caso de piora');
+    parts.push('Entrego plano de ação por escrito atualizado');
+    parts.push(`Reavaliação ${reviewText}`);
+  } else if (rec.action === 'maintain') {
+    parts.push(`Mantenho Step ${rec.toStep}: ${posText}`);
+    parts.push('Reforço técnica inalatória com espaçador, adesão diária e controle ambiental');
+    parts.push('Entrego plano de ação por escrito');
+    parts.push(`Reavaliação ${reviewText}`);
+  }
+
+  const cleaned = parts.map(p => p.replace(/\.\s*$/, '').trim());
+  return cleaned.join('. ') + '.';
+}
+
+function copyToClipboard(txt, btnId, defaultLabel, successLabel) {
+  const btn = document.getElementById(btnId);
+  Promise.resolve(robustCopy(txt)).then(ok => {
+    if (ok !== false) {
+      btn.classList.add('copied');
+      btn.textContent = successLabel;
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.textContent = defaultLabel;
+      }, 2200);
+    } else {
+      btn.textContent = 'Erro · tente novamente';
+      setTimeout(() => { btn.textContent = defaultLabel; }, 2200);
+    }
+  });
+}
+
+function copyAvaliacao() {
+  const state = getState();
+  const rec = getRecommendation(state);
+  if (rec.action === 'incomplete') return;
+  copyToClipboard(formatAvaliacao(state, rec), 'copy-a', 'Copiar #A', 'Copiado ✓');
+}
+
+function copyPlano() {
+  const state = getState();
+  const rec = getRecommendation(state);
+  if (rec.action === 'incomplete') return;
+  copyToClipboard(formatPlano(state, rec), 'copy-p', 'Copiar #P', 'Copiado ✓');
+}
+
+/* ============================================================
+   FORMATAÇÃO PARA PRONTUÁRIO · FIM
+   ============================================================ */
+const STEPS = {
+  adult: {
+    track1: [
+      {n:1, name:'Budesonida-formoterol resgate', med:'<strong>Budesonida-formoterol 200/6</strong> · 1 inalação quando precisar', lme:true},
+      {n:2, name:'Budesonida-formoterol resgate', med:'<strong>Budesonida-formoterol 200/6</strong> · 1 inalação quando precisar', lme:true},
+      {n:3, name:'Manutenção+resgate (baixa)', med:'<strong>Budesonida-formoterol 200/6</strong> · 1 inal 1 a 2x/d (manutenção) + 1 SOS · máx 12/d', lme:true},
+      {n:4, name:'Manutenção+resgate (média)', med:'<strong>Budesonida-formoterol 200/6</strong> · 2 inal 2x/d (manutenção) + 1 SOS · máx 12/d', lme:true},
+      {n:5, name:'Encaminhar · biológico', med:'Pneumologia. Tiotrópio, mepolizumabe ou omalizumabe.', lme:true, refer:true}
+    ],
+    track2: [
+      {n:1, name:'Beclometasona acoplada ao salbutamol', med:'<strong>Beclometasona 250 (1 puff) + salbutamol 100 (1 puff)</strong> juntos quando houver sintoma · com espaçador', lme:false},
+      {n:2, name:'Beclometasona diária + salbutamol resgate', med:'<strong>Beclometasona 250 · 1 puff 1 a 2x/d</strong> manutenção + <strong>salbutamol 100 · 1-2 puffs SOS</strong> · ambos com espaçador', lme:false},
+      {n:3, name:'Beclometasona + formoterol + salbutamol', med:'<strong>Beclometasona 250 1 puff 1-2x/d</strong> + <strong>formoterol 12 (cápsula) 1-2x/d</strong> + salbutamol SOS · formoterol exige LME', lme:true},
+      {n:4, name:'Doses maiores · budesonida-formoterol combinado', med:'<strong>Budesonida-formoterol 400/12 (cápsula) 1 inal 2x/d</strong> + salbutamol SOS · exige LME', lme:true},
+      {n:5, name:'Encaminhar · biológico', med:'Pneumologia. Mepolizumabe, omalizumabe.', lme:true, refer:true}
+    ]
+  },
+  child611: {
+    main: [
+      {n:1, name:'Salbutamol resgate · ou beclometasona acoplada', med:'<strong>Salbutamol 100 · 1-2 puffs SOS</strong> com espaçador · ou beclometasona+salbutamol acoplados (1 puff de cada)', lme:'partial'},
+      {n:2, name:'Beclometasona dose baixa diária', med:'<strong>Beclometasona 50 mcg · 1 puff 2x/d</strong> (total 100 mcg/d) ou <strong>Beclometasona 200 · 1 puff 1x/d</strong> · com espaçador · + salbutamol 100 1-2 puffs SOS', lme:'partial'},
+      {n:3, name:'Manutenção+resgate (LME)', med:'<strong>Budesonida-formoterol 100/6 (cápsula) · 1 inal 1x/d + 1 SOS</strong> · máx 8/d · ou beclometasona+formoterol+salbutamol', lme:true},
+      {n:4, name:'Doses maiores (LME)', med:'<strong>Budesonida-formoterol 100/6 · 1 inal 2x/d + 1 SOS</strong> · ou doses médias de beclometasona+formoterol', lme:true},
+      {n:5, name:'Encaminhar pneumopediatra', med:'Tiotrópio (≥6a), omalizumabe, mepolizumabe, dupilumabe.', lme:true, refer:true}
+    ]
+  },
+  child5: {
+    main: [
+      {n:1, name:'Salbutamol resgate', med:'<strong>Salbutamol 100 · 1-2 puffs SOS</strong> com espaçador <strong>e máscara</strong>', lme:false},
+      {n:2, name:'Beclometasona 50 mcg diária', med:'<strong>Beclometasona 50 · 1 puff 2x/d</strong> (total 100 mcg/d) com espaçador e máscara + salbutamol 1-2 puffs SOS · ensaio terapêutico 2-3 meses', lme:false},
+      {n:3, name:'beclometasona dose maior · pneumopediatra', med:'<strong>Beclometasona 50 · 2 puffs 2x/d</strong> (total 200 mcg/d) + salbutamol SOS · considerar encaminhamento', lme:false, refer:'consider'},
+      {n:4, name:'Encaminhar pneumopediatra', med:'Reavaliar diagnóstico. Considerar montelucaste como medicação adicional.', lme:true, refer:true}
+    ]
+  }
+};
+
+/* ============================================================
+   REGIMES PRÉ-DEFINIDOS · "está em uso de..."
+   ============================================================ */
+const REGIMENS = {
+  adult: [
+    {id:'naive', step:0, track:'track2', label:'Virgem de tratamento ou nada em uso', alert:false},
+    {id:'saba_only', step:1, track:'track2', label:'Apenas salbutamol quando tem crise (sem manutenção)', alert:'Esquema PERIGOSO: monoterapia com salbutamol aumenta mortalidade. GINA recomenda fortemente associar beclometasona como manutenção ou pelo menos acoplada ao salbutamol.'},
+    {id:'bdp_coupled', step:1, track:'track2', label:'Beclometasona acoplada ao salbutamol (1 puff de cada quando precisa)'},
+    {id:'bdp_1x', step:2, track:'track2', label:'Beclometasona 250 mcg 1x/dia + salbutamol SOS'},
+    {id:'bdp_2x', step:2, track:'track2', label:'Beclometasona 250 mcg 2x/dia + salbutamol SOS'},
+    {id:'bdp_form', step:3, track:'track2', label:'Beclometasona 250 + formoterol 12 (separados) + salbutamol SOS'},
+    {id:'budform_air', step:2, track:'track1', label:'Budesonida-formoterol 200/6 SOS apenas quando precisa'},
+    {id:'budform_mart_low', step:3, track:'track1', label:'Budesonida-formoterol 200/6 · 1 inal 1-2x/dia + 1 SOS (manutenção e resgate)'},
+    {id:'budform_mart_med', step:4, track:'track1', label:'Budesonida-formoterol 200/6 · 2 inal 2x/dia + 1 SOS (manutenção e resgate)'},
+    {id:'budform_high', step:4, track:'track1', label:'Budesonida-formoterol 400/12 (dose maior, com ou sem salbutamol resgate)'},
+    {id:'biologic', step:5, track:'track1', label:'Em uso de biológico (omalizumabe, mepolizumabe) ou tiotrópio adicional'},
+    {id:'other', step:null, track:null, label:'Outro esquema · especificar Step manualmente abaixo'}
+  ],
+  child611: [
+    {id:'naive', step:0, track:'track2', label:'Virgem de tratamento ou nada em uso'},
+    {id:'saba_only', step:1, track:'track2', label:'Apenas salbutamol quando tem crise', alert:'Em criança, GINA recomenda beclometasona+salbutamol acoplados ao invés de salbutamol isolado.'},
+    {id:'bdp_coupled', step:1, track:'track2', label:'Beclometasona acoplada ao salbutamol'},
+    {id:'bdp50_2x', step:2, track:'track2', label:'Beclometasona 50 mcg 2x/dia + salbutamol SOS'},
+    {id:'bdp200_1x', step:2, track:'track2', label:'Beclometasona 200 mcg 1x/dia + salbutamol SOS'},
+    {id:'bdp250_1x', step:2, track:'track2', label:'Beclometasona 250 mcg 1x/dia + salbutamol SOS (atenção: dose limítrofe)'},
+    {id:'budform_low', step:3, track:'track1', label:'Budesonida-formoterol 100/6 · 1 inal 1x/dia + 1 SOS'},
+    {id:'budform_med', step:4, track:'track1', label:'Budesonida-formoterol 100/6 · 1 inal 2x/dia + 1 SOS'},
+    {id:'biologic', step:5, track:'track1', label:'Em uso de biológico, tiotrópio ou esquema avançado'},
+    {id:'other', step:null, track:null, label:'Outro esquema · especificar Step manualmente abaixo'}
+  ],
+  child5: [
+    {id:'naive', step:0, track:'track2', label:'Virgem de tratamento ou nada em uso'},
+    {id:'saba_only', step:1, track:'track2', label:'Apenas salbutamol quando tem crise'},
+    {id:'bdp50_low', step:2, track:'track2', label:'Beclometasona 50 mcg 1 puff 2x/dia + salbutamol SOS'},
+    {id:'bdp250', step:2, track:'track2', label:'Beclometasona 250 mcg 1x/dia + salbutamol SOS (atenção: dose ALTA para idade)', alert:'Beclometasona 250 mcg/puff é dose alta para essa faixa. Trocar para Beclometasona 50 da Farmácia Popular.'},
+    {id:'bdp50_double', step:3, track:'track2', label:'Beclometasona 50 mcg 2 puffs 2x/dia + salbutamol SOS'},
+    {id:'specialist', step:4, track:'track2', label:'Em acompanhamento com pneumopediatra · esquema diferenciado'},
+    {id:'other', step:null, track:null, label:'Outro esquema · especificar Step manualmente abaixo'}
+  ]
+};
+
+/* ============================================================
+   POSOLOGIA POR TIER DE DISPONIBILIDADE
+   tier1 = REMUME apenas | tier2 = + Farmácia Popular | tier3 = + LME/Paraná
+   ============================================================ */
+function getPosology(age, step, track, tier) {
+  if (age === 'adult') {
+    if (track === 'track1') {
+      if (step >= 1 && step <= 2) {
+        if (tier === 'tier3') return {ok:true, text:'<strong>Budesonida-formoterol 200/6 mcg</strong> cápsula inalante (LME) · 1 inalação quando precisar. Sem manutenção diária.'};
+        return {ok:false, text:'Track 1 exige LME (budesonida-formoterol). Sem encaminhamento, use Track 2 com beclometasona + salbutamol.'};
+      }
+      if (step === 3) {
+        if (tier === 'tier3') return {ok:true, text:'<strong>Budesonida-formoterol 200/6 mcg</strong> · <strong>1 inalação 1 a 2x/dia</strong> + 1 inalação SOS quando precisar. Máximo 12 inalações em 24h.'};
+        return {ok:false, text:'Step 3 Track 1 exige LME. Encaminhar ao pneumologista para espirometria e abertura de LME.'};
+      }
+      if (step === 4) {
+        if (tier === 'tier3') return {ok:true, text:'<strong>Budesonida-formoterol 200/6 mcg</strong> · <strong>2 inalações 2x/dia</strong> + 1 inalação SOS. Máximo 12 inalações em 24h.'};
+        return {ok:false, text:'Step 4 Track 1 exige LME. Encaminhar.'};
+      }
+      if (step === 5) return {ok:false, text:'Encaminhar ao pneumologista. Avaliação para biológico (omalizumabe 150 mg ou mepolizumabe 100 mg via LME).'};
+    }
+    if (track === 'track2') {
+      if (step === 1) {
+        if (tier === 'tier1') return {ok:true, text:'<strong>Beclometasona 250 mcg</strong> + <strong>salbutamol 100 mcg</strong> (ambos REMUME) · 1 puff de cada quando houver sintomas. Estratégia “beclometasona acoplada ao salbutamol” (Evidência B) · evita salbutamol isolado.'};
+        if (tier === 'tier2') return {ok:true, text:'<strong>Beclometasona 250 mcg</strong> + <strong>salbutamol 100 mcg</strong> (REMUME) · <strong>1 puff de cada</strong> juntos quando houver sintomas. Estratégia “beclometasona acoplada ao salbutamol” (Evidência B). FP oferece beclometasona 50 ou 200 como alternativa de dose.'};
+        if (tier === 'tier3') return {ok:true, text:'Considere migrar para Track 1 (preferido) com budesonida-formoterol 200/6 SOS via LME. Se mantiver Track 2: beclometasona 250 + salbutamol 100 a cada uso (REMUME).'};
+      }
+      if (step === 2) {
+        if (tier === 'tier1') return {ok:true, text:'<strong>Beclometasona 250 mcg</strong> (REMUME) · <strong>1 puff 1 a 2x/dia</strong> com espaçador<br>+ <strong>salbutamol 100 mcg</strong> (REMUME) · 1 a 2 puffs SOS, máx 4 a cada 4h.'};
+        if (tier === 'tier2') return {ok:true, text:'<strong>Beclometasona 250 mcg</strong> (REMUME) · <strong>1 puff 1 a 2x/dia</strong> com espaçador<br>+ <strong>salbutamol 100 mcg</strong> (REMUME) · 1 a 2 puffs SOS, máx 4 a cada 4h. FP oferece beclometasona 50 ou 200 mcg como alternativa.'};
+        if (tier === 'tier3') return {ok:true, text:'Beclometasona 250 + salbutamol 100 (REMUME). <strong>Considere Track 1 (preferido):</strong> budesonida-formoterol como resgate via LME elimina necessidade de salbutamol e reduz exacerbações em 65%.'};
+      }
+      if (step === 3) {
+        if (tier === 'tier1' || tier === 'tier2') return {ok:false, text:'<strong>Step 3 não é manejável só com REMUME ou FP.</strong> Adicionar LABA exige LME. <strong>Encaminhar ao pneumologista</strong> para espirometria e abertura de LME (formoterol 12 mcg ou budesonida-formoterol).'};
+        if (tier === 'tier3') return {ok:true, text:'<strong>Budesonida-formoterol 200/6 mcg</strong> (LME) · 1 inalação 2x/dia + salbutamol (FP) SOS · OU migrar para esquema Track 1 com manutenção+resgate (preferido).'};
+      }
+      if (step === 4) {
+        if (tier === 'tier1' || tier === 'tier2') return {ok:false, text:'<strong>Não disponível na APS sem LME.</strong> Encaminhar ao pneumologista.'};
+        if (tier === 'tier3') return {ok:true, text:'<strong>Budesonida-formoterol 400/12 mcg</strong> (LME) · 1 inalação 2x/dia + salbutamol SOS · OU manutenção+resgate Track 1 (preferido) com 2 inal 2x/d.'};
+      }
+      if (step === 5) return {ok:false, text:'Encaminhar ao pneumologista. Avaliação para biológico via LME.'};
+    }
+  }
+  if (age === 'child611') {
+    if (step === 1) {
+      if (tier === 'tier1') return {ok:'partial', text:'<strong>Beclometasona 250 mcg</strong> + <strong>salbutamol 100 mcg</strong> (ambos REMUME) · 1 puff de cada com espaçador a cada uso. <strong>Atenção:</strong> 250 mcg/puff está no limite superior de dose baixa para essa faixa (Box 4-2 GINA: 100-200 mcg/dia). Considere FP para beclometasona 50 mcg em dose mais segura.'};
+      if (tier === 'tier2') return {ok:true, text:'<strong>Beclometasona 50 mcg</strong> (FP) · <strong>1 puff</strong> + <strong>salbutamol 100 mcg</strong> (REMUME) · <strong>1 puff</strong> · juntos com espaçador a cada uso, somente quando houver sintomas. (Ou beclometasona 200 mcg · 1 puff a cada uso.)'};
+      if (tier === 'tier3') return {ok:true, text:'Opção via LME: <strong>budesonida-formoterol 100/6 mcg</strong> · 1 inalação como resgate. Reduz exacerbações em 45% vs salbutamol isolado (estudo CARE).'};
+    }
+    if (step === 2) {
+      if (tier === 'tier1') return {ok:'partial', text:'<strong>Beclometasona 250 mcg</strong> (REMUME) · 1 puff/dia com espaçador<br>+ <strong>salbutamol 100 mcg</strong> (REMUME) SOS. <strong>Atenção:</strong> dose no limite superior · considere FP para beclometasona 50 mcg.'};
+      if (tier === 'tier2') return {ok:true, text:'<strong>Beclometasona 50 mcg</strong> (FP) · <strong>1 puff de manhã + 1 puff à noite</strong> (total 100 mcg/dia, dose baixa) · OU <strong>Beclometasona 200 mcg · 1 puff de manhã</strong> (dose baixa). Sempre com espaçador. + <strong>salbutamol 100 mcg</strong> (REMUME) · 1 a 2 puffs SOS, máx 4 a cada 4h.'};
+      if (tier === 'tier3') return {ok:true, text:'Mesma opção do Tier 2, ou esquema com budesonida-formoterol 100/6 (LME) como resgate único.'};
+    }
+    if (step === 3) {
+      if (tier === 'tier1' || tier === 'tier2') return {ok:false, text:'<strong>Step 3 exige LME</strong> (formoterol ou budesonida-formoterol). Encaminhar ao pneumopediatra para espirometria.'};
+      if (tier === 'tier3') return {ok:true, text:'<strong>Esquema preferido (manutenção+resgate combinada):</strong> budesonida-formoterol 100/6 mcg (LME) · 1 inalação 1x/dia + 1 quando precisar · máx 8/dia. Alternativa: beclometasona + formoterol separados + salbutamol como resgate.'};
+    }
+    if (step === 4) {
+      if (tier === 'tier1' || tier === 'tier2') return {ok:false, text:'<strong>Não manejável na APS.</strong> Encaminhar ao pneumopediatra.'};
+      if (tier === 'tier3') return {ok:true, text:'<strong>Manutenção+resgate combinada:</strong> budesonida-formoterol 100/6 · 1 inalação 2x/dia + 1 quando precisar · máx 8/dia (dose total ainda baixa). Alternativa: beclometasona + formoterol em dose maior + salbutamol como resgate.'};
+    }
+    if (step === 5) return {ok:false, text:'<strong>Manutenção+resgate combinada não recomendada nessa faixa.</strong> Encaminhar para esquema com tiotrópio (≥6 anos) ou biológico (omalizumabe, mepolizumabe ou dupilumabe ≥6 anos via LME).'};
+  }
+  if (age === 'child5') {
+    if (step === 1) {
+      if (tier === 'tier1') return {ok:true, text:'<strong>Salbutamol 100 mcg</strong> (REMUME) · 1 a 2 puffs com espaçador e máscara, SOS. Buscar atendimento se >4 puffs em menos de 4 horas.'};
+      return {ok:true, text:'<strong>Salbutamol 100 mcg</strong> (REMUME) · 1 a 2 puffs com espaçador e máscara, SOS. Buscar atendimento se >4 puffs em menos de 4 horas.'};
+    }
+    if (step === 2) {
+      if (tier === 'tier1') return {ok:'partial', text:'REMUME tem salbutamol mas <strong>Beclometasona 250 mcg é dose ALTA para essa faixa</strong> (dose baixa nessa idade = beclometasona 100 mcg padrão ou 50 mcg extrafine). <strong>Não usar beclometasona 250 nessa idade</strong> · prescrever beclometasona 50 mcg via Farmácia Popular + salbutamol (REMUME) SOS.'};
+      if (tier === 'tier2') return {ok:true, text:'<strong>Beclometasona 50 mcg</strong> (FP) · <strong>1 puff 2x/dia</strong> com espaçador e máscara (total 100 mcg/dia, dose baixa)<br>+ <strong>salbutamol 100 mcg</strong> (REMUME) SOS. Ensaio terapêutico de 2 a 3 meses.'};
+      if (tier === 'tier3') return {ok:true, text:'beclometasona 50 (FP) 1 puff 2x/d + salbutamol (REMUME) SOS. Alternativa: budesonida nebulizada 250-500 mcg/dia (LME) com nebulizador domiciliar.'};
+    }
+    if (step === 3) {
+      if (tier === 'tier1') return {ok:'partial', text:'beclometasona 250 inadequado nessa faixa. <strong>Encaminhar ao pneumopediatra</strong> e prescrever beclometasona 50 mcg via FP no aguardo da consulta + salbutamol (REMUME) SOS.'};
+      if (tier === 'tier2') return {ok:'partial', text:'<strong>Beclometasona 50 mcg</strong> (FP) · <strong>2 puffs 2x/dia</strong> (total 200 mcg/dia, dobrando a dose baixa) + salbutamol (REMUME) SOS. <strong>Considerar encaminhamento ao pneumopediatra.</strong>'};
+      if (tier === 'tier3') return {ok:true, text:'beclometasona 50 (FP) 2 puffs 2x/d ou budesonida nebulizada 1000 mcg/dia (LME). <strong>Encaminhamento indicado.</strong>'};
+    }
+    if (step === 4) return {ok:false, text:'<strong>Encaminhar ao pneumopediatra.</strong> Reavaliar diagnóstico (sibilância pós-viral, refluxo, fibrose cística, corpo estranho). Considerar montelucaste como medicação adicional (com ressalva sobre efeitos neuropsiquiátricos) ou esquema com beclometasona + formoterol (evidência limitada nessa faixa).'};
+  }
+  return {ok:false, text:'Configuração não disponível.'};
+}
+
+const AGE_LABELS = {
+  adult: 'Adultos e adolescentes ≥12',
+  child611: 'Crianças 6 a 11 anos',
+  child5: 'Crianças ≤5 anos'
+};
+
+/* ============================================================
+   REGIME · POPULAR DROPDOWNS E PROCESSAR SELEÇÃO
+   ============================================================ */
+function populateRegimens() {
+  ['adult', 'child611', 'c5'].forEach(key => {
+    const ageKey = key === 'c5' ? 'child5' : key;
+    const sel = document.getElementById(`${key === 'child611' ? 'c611' : key}-regimen-select`);
+    if (!sel) return;
+    sel.innerHTML = '';
+    REGIMENS[ageKey].forEach(reg => {
+      const opt = document.createElement('option');
+      opt.value = reg.id;
+      opt.textContent = reg.label;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+function applyRegimen(ageKey) {
+  const prefixMap = {adult: 'adult', child611: 'c611', child5: 'c5'};
+  const prefix = prefixMap[ageKey];
+  const sel = document.getElementById(`${prefix}-regimen-select`);
+  if (!sel) return;
+  const regId = sel.value;
+  const reg = REGIMENS[ageKey].find(r => r.id === regId);
+  if (!reg) return;
+
+  const alertEl = document.getElementById(`${prefix}-regimen-alert`);
+  if (alertEl) {
+    if (reg.alert) {
+      alertEl.innerHTML = `<strong>Atenção.</strong> ${reg.alert}`;
+      alertEl.classList.add('visible');
+    } else {
+      alertEl.classList.remove('visible');
+    }
+  }
+
+  const inferredEl = document.getElementById(`${prefix}-regimen-inferred`);
+  if (regId === 'other') {
+    if (inferredEl) inferredEl.classList.remove('visible');
+    document.getElementById(`${prefix}-manual-step`).style.display = 'block';
+    return;
+  }
+
+  if (reg.step !== null) {
+    const stepRadio = document.querySelector(`input[name="${prefix}-step"][value="${reg.step}"]`);
+    if (stepRadio) stepRadio.checked = true;
+    if (ageKey === 'adult' && reg.track) {
+      const trackRadio = document.querySelector(`input[name="adult-track"][value="${reg.track}"]`);
+      if (trackRadio) trackRadio.checked = true;
+    }
+    if (inferredEl) {
+      const trackText = ageKey === 'adult' ? ` · ${reg.track === 'track1' ? 'Track 1 (preferido)' : 'Track 2'}` : '';
+      const stepText = reg.step === 0 ? 'Virgem de tratamento' : `Step ${reg.step}${trackText}`;
+      inferredEl.querySelector('.r-step-text').textContent = stepText;
+      inferredEl.classList.add('visible');
+    }
+  }
+}
+
+function toggleManualStep(ageKey) {
+  const prefixMap = {adult: 'adult', child611: 'c611', child5: 'c5'};
+  const prefix = prefixMap[ageKey];
+  const manual = document.getElementById(`${prefix}-manual-step`);
+  if (manual) {
+    manual.style.display = manual.style.display === 'none' ? 'block' : 'none';
+  }
+}
+let currentAge = 'adult';
+
+function getState() {
+  const ageId = currentAge;
+  const prefix = {adult:'adult', child611:'c611', child5:'c5'}[ageId];
+  const stepEl = document.querySelector(`input[name="${prefix}-step"]:checked`);
+  const stableEl = document.querySelector(`input[name="${prefix}-stable"]:checked`);
+  const tierEl = document.querySelector(`input[name="${prefix}-tier"]:checked`);
+  let track = 'track1';
+  if (ageId === 'adult') {
+    const tEl = document.querySelector('input[name="adult-track"]:checked');
+    track = tEl ? tEl.value : 'track1';
+  }
+  const symptoms = Array.from(document.querySelectorAll(`input[name="${prefix}-sym"]:checked`)).map(e => e.value);
+  const risks = Array.from(document.querySelectorAll(`input[name="${prefix}-risk"]:checked`)).map(e => e.value);
+
+  // ACT (adultos) ou c-ACT (6-11)
+  let actScore = null;
+  let actMax = 0;
+  if (ageId === 'adult') {
+    actMax = 25;
+    let total = 0, answered = 0;
+    for (let i = 1; i <= 5; i++) {
+      const e = document.querySelector(`input[name="adult-act-${i}"]:checked`);
+      if (e) { total += parseInt(e.value); answered++; }
+    }
+    if (answered === 5) actScore = total;
+  } else if (ageId === 'child611') {
+    actMax = 27;
+    let total = 0, answered = 0;
+    for (let i = 1; i <= 7; i++) {
+      const e = document.querySelector(`input[name="c611-cact-${i}"]:checked`);
+      if (e) { total += parseInt(e.value); answered++; }
+    }
+    if (answered === 7) actScore = total;
+  }
+
+  return {
+    age: ageId,
+    step: stepEl ? parseInt(stepEl.value) : 0,
+    track,
+    tier: tierEl ? tierEl.value : 'tier2',
+    stable: stableEl ? stableEl.value : 'lt1',
+    symptoms,
+    risks,
+    actScore,
+    actMax
+  };
+}
+
+function getActInterpretation(score, max) {
+  if (score === null) return null;
+  if (max === 25) {
+    if (score >= 20) return {level: 'well', label: 'Bem controlada'};
+    if (score >= 16) return {level: 'partial', label: 'Não bem controlada'};
+    return {level: 'poor', label: 'Muito mal controlada'};
+  }
+  if (max === 27) {
+    if (score > 19) return {level: 'well', label: 'Bem controlada'};
+    return {level: 'partial', label: 'Não bem controlada'};
+  }
+  return null;
+}
+
+function renderActResult(state) {
+  const id = state.age === 'adult' ? 'adult-act-result' : (state.age === 'child611' ? 'c611-cact-result' : null);
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('well', 'partial', 'poor');
+  if (state.actScore === null) {
+    el.querySelector('.act-score-value').textContent = `— / ${state.actMax}`;
+    el.querySelector('.act-interp').textContent = 'preencha todas as perguntas';
+    return;
+  }
+  const interp = getActInterpretation(state.actScore, state.actMax);
+  el.classList.add(interp.level);
+  el.querySelector('.act-score-value').textContent = `${state.actScore} / ${state.actMax}`;
+  el.querySelector('.act-interp').textContent = interp.label;
+}
+
+/* ============================================================
+   LÓGICA CLÍNICA
+   ============================================================ */
+function getControlLevel(symptoms) {
+  const n = symptoms.length;
+  if (n === 0) return {level:'well', label:'Bem controlada', n};
+  if (n <= 2) return {level:'partly', label:'Parcialmente controlada', n};
+  return {level:'uncontrolled', label:'Não controlada', n};
+}
+
+function getRiskLevel(risks) {
+  const high = ['severeExac', 'intubated', 'sabaOveruse', 'tobacco'];
+  const hasHigh = risks.some(r => high.includes(r));
+  const n = risks.length;
+  if (hasHigh) return {level:'high', label:'Alto', n, hasHigh: true};
+  if (n >= 2) return {level:'moderate', label:'Moderado', n, hasHigh: false};
+  if (n >= 1) return {level:'mild', label:'Discreto', n, hasHigh: false};
+  return {level:'low', label:'Baixo', n, hasHigh: false};
+}
+
+function getMaxStep(age) {
+  return age === 'child5' ? 4 : 5;
+}
+
+function getRecommendation(state) {
+  const ctrl = getControlLevel(state.symptoms);
+  const risk = getRiskLevel(state.risks);
+  const maxStep = getMaxStep(state.age);
+
+  // VIRGEM DE TRATAMENTO
+  if (state.step === 0) {
+    return getInitialRecommendation(state, ctrl, risk);
+  }
+
+  const reasons = [];
+  let action, toStep;
+
+  // CONTROLE NÃO CONTROLADO -> step up obrigatório
+  if (ctrl.level === 'uncontrolled') {
+    action = 'step-up';
+    toStep = Math.min(state.step + 1, maxStep);
+    reasons.push(`Asma não controlada: ${ctrl.n} de 4 critérios positivos`);
+    if (risk.hasHigh) reasons.push('Fator de risco maior presente, urgência maior');
+    if (state.step >= maxStep) {
+      action = 'urgent';
+      toStep = maxStep;
+      reasons.unshift('Já está no Step máximo da faixa: encaminhamento imediato');
+    }
+    return buildRecommendation(state, ctrl, risk, action, toStep, reasons);
+  }
+
+  // PARCIALMENTE CONTROLADA + ALTO RISCO -> step up
+  if (ctrl.level === 'partly' && risk.hasHigh) {
+    action = 'step-up';
+    toStep = Math.min(state.step + 1, maxStep);
+    reasons.push(`Parcialmente controlada (${ctrl.n}/4) com fator de risco maior`);
+    return buildRecommendation(state, ctrl, risk, action, toStep, reasons);
+  }
+
+  // PARCIALMENTE CONTROLADA SEM ALTO RISCO -> manter, otimizar
+  if (ctrl.level === 'partly') {
+    action = 'maintain';
+    toStep = state.step;
+    reasons.push(`Parcialmente controlada (${ctrl.n}/4): otimize antes de subir`);
+    reasons.push('Verifique técnica, adesão, comorbidades, ambiente');
+    return buildRecommendation(state, ctrl, risk, action, toStep, reasons);
+  }
+
+  // BEM CONTROLADA + ESTÁVEL ≥3 MESES + RISCO BAIXO -> step down
+  if (ctrl.level === 'well' && state.stable === 'ge3' && !risk.hasHigh && state.step > 1) {
+    action = 'step-down';
+    toStep = state.step - 1;
+    reasons.push(`Bem controlada e estável há ≥3 meses (${ctrl.n}/4 positivos)`);
+    reasons.push('GINA: reduzir 25 a 50% do CI a cada 3 meses é seguro (Evidência A)');
+    if (state.age === 'adult' && state.step === 2) {
+      reasons.push('Atenção: NÃO suspender CI completamente');
+    }
+    return buildRecommendation(state, ctrl, risk, action, toStep, reasons);
+  }
+
+  // BEM CONTROLADA + ESTÁVEL ≥3 MESES + JÁ NO STEP 1 -> manter (já no menor)
+  if (ctrl.level === 'well' && state.stable === 'ge3' && state.step === 1) {
+    action = 'maintain';
+    toStep = 1;
+    reasons.push('Bem controlada e estável no Step 1: já no menor tratamento adequado');
+    if (state.age === 'adult') reasons.push('Não descontinuar budesonida-formoterol resgate: risco de exacerbações aumenta com salbutamol isolado');
+    return buildRecommendation(state, ctrl, risk, action, toStep, reasons);
+  }
+
+  // BEM CONTROLADA + ESTÁVEL ≥3 MESES + RISCO ALTO -> manter, monitorar
+  if (ctrl.level === 'well' && state.stable === 'ge3' && risk.hasHigh) {
+    action = 'maintain';
+    toStep = state.step;
+    reasons.push('Bem controlada há ≥3 meses, mas com fator de risco maior');
+    reasons.push('Step-down apenas com supervisão estrita: aguardar mais tempo');
+    return buildRecommendation(state, ctrl, risk, action, toStep, reasons);
+  }
+
+  // BEM CONTROLADA SEM TEMPO SUFICIENTE -> manter
+  if (ctrl.level === 'well') {
+    action = 'maintain';
+    toStep = state.step;
+    if (state.stable === 'lt1') {
+      reasons.push('Bem controlada, mas há menos de 1 mês: aguardar plateau');
+    } else {
+      reasons.push('Bem controlada de 1 a 3 meses: aguardar 3 meses para considerar step-down');
+    }
+    return buildRecommendation(state, ctrl, risk, action, toStep, reasons);
+  }
+
+  return buildRecommendation(state, ctrl, risk, 'maintain', state.step, ['Cenário não claro: revisar dados']);
+}
+
+function getInitialRecommendation(state, ctrl, risk) {
+  // Lógica simplificada de tratamento inicial baseada em controle + presença de exacerbação
+  const reasons = [];
+  let toStep = 1;
+
+  if (state.age === 'adult') {
+    // Box 4-4 GINA
+    if (ctrl.n === 0) toStep = 1;
+    else if (ctrl.n <= 2 && !risk.hasHigh) toStep = 2;
+    else if (ctrl.n >= 3 || state.risks.includes('severeExac')) toStep = 3;
+    else toStep = 2;
+    if (risk.hasHigh) toStep = Math.max(toStep, 3);
+    reasons.push(`Início baseado em sintomas (${ctrl.n}/4) e risco (${risk.label.toLowerCase()})`);
+    reasons.push('Track 1 preferido: esquema com budesonida-formoterol como resgate ou manutenção+resgate combinada');
+  } else if (state.age === 'child611') {
+    if (ctrl.n === 0) toStep = 1;
+    else if (ctrl.n <= 2) toStep = 2;
+    else toStep = 3;
+    if (risk.hasHigh) toStep = Math.max(toStep, 3);
+    reasons.push(`Início baseado em sintomas (${ctrl.n}/4) e risco`);
+  } else {
+    // child5: GINA recomenda iniciar Step 2 se sintomas >2x/sem ou ≥1 exacerbação no último ano
+    const indicaCI = state.symptoms.includes('reliever') || state.risks.includes('severeExac') || ctrl.n >= 2;
+    toStep = indicaCI ? 2 : 1;
+    reasons.push(indicaCI ? 'Indicação de beclometasona diária: sintomas frequentes ou exacerbação prévia' : 'Sintomas raros: salbutamol isolado pode ser suficiente');
+  }
+
+  return buildRecommendation(state, ctrl, risk, 'initial', toStep, reasons);
+}
+
+function buildRecommendation(state, ctrl, risk, action, toStep, reasons) {
+  const labels = {
+    'step-up': 'Subir step',
+    'step-down': 'Reduzir step',
+    'maintain': 'Manter step',
+    'initial': 'Iniciar tratamento',
+    'urgent': 'Encaminhar com urgência',
+    'incomplete': 'Aguardando dados'
+  };
+  return {
+    action,
+    label: labels[action],
+    fromStep: state.step,
+    toStep,
+    reasons,
+    control: ctrl,
+    risk,
+    state
+  };
+}
+
+/* ============================================================
+   CONDUTA E REAVALIAÇÃO
+   ============================================================ */
+function getConduct(rec) {
+  const {state, action, fromStep, toStep} = rec;
+  const stepData = getStepData(state.age, toStep, state.track);
+  const pos = getPosology(state.age, toStep, state.track, state.tier);
+
+  let header = '';
+  if (action === 'step-up') header = `<strong>Subir para Step ${toStep}</strong> · ${stepData.name}`;
+  else if (action === 'step-down') header = `<strong>Reduzir para Step ${toStep}</strong> · ${stepData.name}`;
+  else if (action === 'maintain') header = `<strong>Manter Step ${toStep}</strong> · ${stepData.name}`;
+  else if (action === 'initial') header = `<strong>Iniciar no Step ${toStep}</strong> · ${stepData.name}`;
+  else if (action === 'urgent') header = `<strong>Encaminhamento prioritário</strong>`;
+
+  let body = '';
+  if (action === 'urgent') {
+    body = 'Asma não controlada já no Step máximo da faixa. Encaminhamento imediato a pneumologia ou pneumopediatria. Considerar avaliação para biológico.';
+  } else if (pos.ok === false) {
+    body = `<div class="lme-callout">${pos.text}</div>`;
+  } else if (pos.ok === 'partial') {
+    body = `<div class="partial-callout">${pos.text}</div>`;
+  } else {
+    body = pos.text;
+  }
+
+  let footer = '';
+  if (action === 'step-up') footer = '<br><br><em>Antes de prescrever, marque os 5 itens da checklist pré-step-up.</em> Step-up sustentado é ensaio terapêutico: sem resposta em 2 a 3 meses, voltar ao step prévio.';
+  else if (action === 'step-down') footer = '<br><br>Forneça plano de ação por escrito antes de reduzir. Garantir medicação suficiente para retomar step anterior se houver piora.';
+  else if (action === 'initial') footer = '<br><br>Reavaliar resposta em 2 a 3 meses. Step-down após 3 meses de bom controle.';
+
+  return `${header}<br>${body}${footer}`;
+}
+
+function getReview(rec) {
+  const {action} = rec;
+  if (action === 'step-up') return 'Em 2 a 3 semanas para checar resposta inicial. Reavaliação completa em 2 a 3 meses (ensaio terapêutico).';
+  if (action === 'step-down') return 'Em 4 a 6 semanas. Se piora antes disso, retomar o step prévio (paciente já com plano de ação).';
+  if (action === 'maintain') return 'Em 1 a 3 meses, conforme nível de controle e risco.';
+  if (action === 'initial') return 'Em 2 a 3 meses para checar resposta. Após exacerbação, dentro de 1 semana.';
+  if (action === 'urgent') return 'Encaminhamento sem demora. Manter salbutamol de resgate até consulta especializada.';
+  return '—';
+}
+
+function getStepData(age, step, track) {
+  if (step === 0) return {n:0, name:'—', med:'—'};
+  if (age === 'adult') {
+    return STEPS.adult[track][step - 1];
+  }
+  if (age === 'child611') return STEPS.child611.main[step - 1];
+  return STEPS.child5.main[step - 1];
+}
+
+/* ============================================================
+   RENDERIZAÇÃO DA ESCADA
+   ============================================================ */
+function renderLadder(containerId, steps, currentStep, recStep, isCurrentTrack) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = '';
+  steps.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'step-card';
+    const isCurrent = isCurrentTrack && s.n === currentStep && currentStep > 0;
+    const isRec = isCurrentTrack && s.n === recStep && recStep > 0;
+    if (isCurrent) card.classList.add('current');
+    if (isRec) card.classList.add('recommended');
+    if (isCurrent && isRec) card.classList.add('same-as-current');
+    if (!isCurrentTrack && !isCurrent && !isRec) card.classList.add('dim');
+
+    let flag = '';
+    if (isCurrent && isRec) flag = '<span class="step-flag">manter aqui</span>';
+    else if (isCurrent) flag = '<span class="step-flag">você está aqui</span>';
+    else if (isRec) flag = '<span class="step-flag">recomendado</span>';
+
+    let lmeBadge = '';
+    if (s.refer === true) lmeBadge = '<span class="step-lme refer">encaminhar</span>';
+    else if (s.lme === true) lmeBadge = '<span class="step-lme">exige LME</span>';
+    else if (s.lme === 'partial') lmeBadge = '<span class="step-lme partial">opção via LME</span>';
+    else if (s.refer === 'consider') lmeBadge = '<span class="step-lme partial">considerar refer</span>';
+
+    card.innerHTML = `
+      ${flag}
+      <div class="step-num">Step ${s.n}</div>
+      <div class="step-name">${s.name}</div>
+      <div class="step-med">${s.med}</div>
+      ${lmeBadge}
+    `;
+    container.appendChild(card);
+  });
+}
+
+function renderAllLadders(state, rec) {
+  if (state.age === 'adult') {
+    const isT1 = state.track === 'track1';
+    renderLadder('ladder-track1', STEPS.adult.track1, state.step, rec.toStep, isT1);
+    renderLadder('ladder-track2', STEPS.adult.track2, state.step, rec.toStep, !isT1);
+  } else if (state.age === 'child611') {
+    renderLadder('ladder-c611', STEPS.child611.main, state.step, rec.toStep, true);
+  } else {
+    renderLadder('ladder-c5', STEPS.child5.main, state.step, rec.toStep, true);
+  }
+}
+
+/* ============================================================
+   RENDERIZAÇÃO DO RESULT CARD
+   ============================================================ */
+function renderResult(rec) {
+  const card = document.getElementById('result-card');
+  const {state, action, label, control, risk, fromStep, toStep, reasons} = rec;
+
+  card.dataset.action = action;
+
+  let actionText;
+  if (action === 'step-up') actionText = `Subir <em>Step ${fromStep} → ${toStep}</em>`;
+  else if (action === 'step-down') actionText = `Reduzir <em>Step ${fromStep} → ${toStep}</em>`;
+  else if (action === 'maintain') actionText = `Manter <em>Step ${toStep}</em>`;
+  else if (action === 'initial') actionText = `Iniciar no <em>Step ${toStep}</em>`;
+  else if (action === 'urgent') actionText = `<em>Encaminhar</em> agora`;
+  else actionText = `<em>Aguardando</em> dados`;
+  document.getElementById('result-action').innerHTML = actionText;
+
+  document.getElementById('r-age').textContent = AGE_LABELS[state.age];
+  document.getElementById('r-step').innerHTML = state.step === 0 ? '<span class="pill">virgem</span>' : `Step ${state.step}` + (state.age === 'adult' ? ` · ${state.track === 'track1' ? 'T1' : 'T2'}` : '');
+  document.getElementById('r-control').innerHTML = `${control.label} <span class="pill">${control.n}/4</span>`;
+  document.getElementById('r-risk').innerHTML = `${risk.label} <span class="pill">${risk.n} fator${risk.n !== 1 ? 'es' : ''}</span>`;
+  const stableMap = {'lt1': '< 1 mês', '1to3': '1 a 3 meses', 'ge3': '≥ 3 meses'};
+  document.getElementById('r-stable').textContent = stableMap[state.stable];
+
+  const ul = document.getElementById('r-reasons');
+  ul.innerHTML = reasons.map((r, i) => `<li class="${i === 0 ? 'primary' : ''}">${r}</li>`).join('');
+
+  document.getElementById('r-conduct').innerHTML = getConduct(rec);
+  document.getElementById('r-review').textContent = getReview(rec);
+}
+
+/* ============================================================
+   PRECHECK VISIBILIDADE
+   ============================================================ */
+function togglePrecheck(state, rec) {
+  const ids = {adult: 'adult-precheck', child611: 'c611-precheck', child5: 'c5-precheck'};
+  Object.values(ids).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('visible');
+  });
+  if (rec.action === 'step-up' || rec.action === 'urgent') {
+    const el = document.getElementById(ids[state.age]);
+    if (el) el.classList.add('visible');
+  }
+}
+
+/* ============================================================
+   TROCA DE FAIXA ETÁRIA
+   ============================================================ */
+function switchAge(age) {
+  currentAge = age;
+  document.querySelectorAll('.age-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.age === age);
+  });
+  document.querySelectorAll('.age-panel').forEach(p => {
+    p.classList.toggle('active', p.id === `panel-${age}`);
+  });
+  update();
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+function resetAll() {
+  document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+  document.querySelectorAll('input[type="radio"]').forEach(r => {
+    if (/-act-\d+$|-cact-\d+$/.test(r.name)) { r.checked = false; return; }
+  });
+  document.querySelectorAll('input[name="adult-step"]').forEach(r => r.checked = r.value === '0');
+  document.querySelectorAll('input[name="c611-step"]').forEach(r => r.checked = r.value === '0');
+  document.querySelectorAll('input[name="c5-step"]').forEach(r => r.checked = r.value === '0');
+  document.querySelectorAll('input[name="adult-track"]').forEach(r => r.checked = r.value === 'track1');
+  document.querySelectorAll('input[name="adult-tier"]').forEach(r => r.checked = r.value === 'tier2');
+  document.querySelectorAll('input[name="c611-tier"]').forEach(r => r.checked = r.value === 'tier2');
+  document.querySelectorAll('input[name="c5-tier"]').forEach(r => r.checked = r.value === 'tier2');
+  document.querySelectorAll('input[name="adult-stable"]').forEach(r => r.checked = r.value === 'lt1');
+  document.querySelectorAll('input[name="c611-stable"]').forEach(r => r.checked = r.value === 'lt1');
+  document.querySelectorAll('input[name="c5-stable"]').forEach(r => r.checked = r.value === 'lt1');
+  document.querySelectorAll('.regimen-select').forEach(s => s.value = 'naive');
+  document.querySelectorAll('.regimen-alert').forEach(a => a.classList.remove('visible'));
+  document.querySelectorAll('.regimen-inferred').forEach(a => a.classList.remove('visible'));
+  document.querySelectorAll('[id$="-manual-step"]').forEach(el => el.style.display = 'none');
+  update();
+}
+
+/* ============================================================
+   UPDATE PRINCIPAL
+   ============================================================ */
+function update() {
+  const state = getState();
+  const rec = getRecommendation(state);
+  renderAllLadders(state, rec);
+  renderResult(rec);
+  togglePrecheck(state, rec);
+  renderActResult(state);
+  renderActionPlan(state, rec);
+
+  // Habilitar botões de cópia quando há recomendação válida
+  const enabled = rec.action !== 'incomplete';
+  const btnA = document.getElementById('copy-a');
+  const btnP = document.getElementById('copy-p');
+  if (btnA) btnA.disabled = !enabled;
+  if (btnP) btnP.disabled = !enabled;
+}
+
+/* Listeners */
+document.addEventListener('change', (e) => {
+  // Se mudou um seletor de regime, aplicar antes do update
+  if (e.target && e.target.classList && e.target.classList.contains('regimen-select')) {
+    const map = {'adult-regimen-select': 'adult', 'c611-regimen-select': 'child611', 'c5-regimen-select': 'child5'};
+    const ageKey = map[e.target.id];
+    if (ageKey) applyRegimen(ageKey);
+  }
+  update();
+});
+document.addEventListener('DOMContentLoaded', () => {
+  populateRegimens();
+  update();
+});
+</script>
+
+</body>
+</html>
